@@ -58,11 +58,11 @@ PICKS = [
     (D / "071_feed_2026-03-04_shot3.png", "feed-system/routing-cad.jpg", 1500, {}),
     (D / "088_feed_2026-02-11_image.png", "feed-system/pressure-drop-table.png", 900, {}),
     (PIC / "moose1/Moose_Render_Front_6-19-2026.png", "feed-system/stand-render.jpg", 1600, {}),
-    # Thrust vector control (Simulink screenshots, inverted to sit on black)
-    (M / "tvc/diagram.png", "tvc/control-loop.png", 1600, {"invert": True}),
-    (M / "tvc/simulink.png", "tvc/simulink-model.png", 1600, {"invert": True}),
-    (M / "tvc/swingtwist.png", "tvc/swing-twist.png", 1600, {"invert": True}),
-    (M / "tvc/controller.png", "tvc/cascade-controller.png", 1600, {"invert": True}),
+    # Thrust vector control (Simulink screenshots)
+    (M / "tvc/diagram.png", "tvc/control-loop.png", 1600, {}),
+    (M / "tvc/simulink.png", "tvc/simulink-model.png", 1600, {}),
+    (M / "tvc/swingtwist.png", "tvc/swing-twist.png", 1600, {}),
+    (M / "tvc/controller.png", "tvc/cascade-controller.png", 1600, {}),
     # SAR radar simulation (dark-theme renders from the sim)
     (M / "sar/fig5.png", "sar-radar/object-map.png", 1400, {}),
     (M / "sar/fig3.png", "sar-radar/matched-filter.png", 1400, {}),

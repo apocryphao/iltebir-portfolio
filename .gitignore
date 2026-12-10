@@ -5,3 +5,4 @@ media-src/
 .superpowers/
 .vercel/
 .DS_Store
+.claude/
