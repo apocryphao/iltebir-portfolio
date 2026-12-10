@@ -13,7 +13,7 @@ tools: [Altium Designer, STM32, Teensy, I²C / SPI, LoRa, Power design]
 progression:
   - src: ../../assets/circuit-boards/goose4-board.jpg
     alt: Round blue flight computer board with a Teensy, IMU and barometer breakouts mounted on it.
-    caption: Goose 4 flight computer · 2024–25 · built and flown in the avionics bay.
+    caption: Goose 4 flight computer · 2024–25 · built and integrated in the avionics bay.
   - src: ../../assets/circuit-boards/saber-lite-3d.png
     alt: 3D render of the green Saber Lite board with an STM32, sensors, a LoRa module and screw terminals.
     caption: Saber Lite · Jun–Aug 2025 · first fully custom SMT board.

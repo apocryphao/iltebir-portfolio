@@ -12,7 +12,10 @@ interface Props {
 }
 const { title, description, image, path } = Astro.props;
 const site = Astro.site!.toString().replace(/\/$/, '');
-const og = await getImage({ src: image ?? ogDefault, width: 1200, format: 'jpg' });
+// Use the page's hero only if it can fill a 1.91:1 preview; otherwise the default name card.
+const ogSrc = image && image.width >= 800 && image.height >= 420 ? image : ogDefault;
+const ogW = Math.min(1200, ogSrc.width);
+const og = await getImage({ src: ogSrc, width: ogW, height: Math.round((ogW * 630) / 1200), fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, site + '/').href;
 const canonical = new URL(path, site + '/').href;
 const fullTitle = title === 'Iltebir Danwar' ? title : `${title} | Iltebir Danwar`;
