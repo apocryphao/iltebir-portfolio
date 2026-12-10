@@ -1,0 +1,31 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const figure = (image: any) => z.object({ src: image(), alt: z.string().min(8), caption: z.string() });
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      tagline: z.string(),
+      status: z.string(),
+      statusKind: z.enum(['ok', 'wip', 'sim']),
+      order: z.number(),
+      tile: z.enum(['large', 'medium', 'slim']),
+      hero: image(),
+      heroAlt: z.string().min(8),
+      video: z.string().optional(),
+      poster: image().optional(),
+      role: z.string(),
+      dates: z.string(),
+      team: z.string().optional(),
+      tools: z.array(z.string()),
+      links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+      progression: z.array(figure(image)).default([]),
+      data: z.array(figure(image)).default([]),
+      gallery: z.array(figure(image)).default([]),
+    }),
+});
+
+export const collections = { projects };
