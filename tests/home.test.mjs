@@ -35,3 +35,10 @@ test('home weight (html + css + eager images) is under 1 MB', () => {
 test('home shows a skills row', () => {
   assert.match($(readHtml('/')).querySelector('.skills')?.text ?? '', /Altium/);
 });
+
+test('cad loop starts even if the load event already fired', () => {
+  for (const route of ['/', '/projects/feed-system/']) {
+    const js = $(readHtml(route)).querySelectorAll('script').map((s) => s.text).join('\n');
+    assert.match(js, /readyState/, `${route}: CadLoop script only waits for "load"`);
+  }
+});

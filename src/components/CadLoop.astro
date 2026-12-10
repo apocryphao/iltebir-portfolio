@@ -16,7 +16,9 @@ const p = await getImage({ src: poster, width: 640, format: 'webp' });
         if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
       }
     }, { threshold: 0.25 });
-    window.addEventListener('load', () => vids.forEach((v) => io.observe(v)));
+    const start = () => vids.forEach((v) => io.observe(v));
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
   }
 </script>
 <style>
