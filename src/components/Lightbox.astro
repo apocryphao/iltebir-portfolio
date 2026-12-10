@@ -1,0 +1,126 @@
+---
+// Full-screen photo viewer for the figure grids. Without JavaScript the
+// thumbnails are plain links to the full image, so nothing breaks.
+---
+<dialog class="lightbox" aria-label="Photo viewer">
+  <figure class="lb-stage">
+    <img class="lb-img" alt="Enlarged photo" />
+    <figcaption class="lb-cap"><span class="lb-count"></span><span class="lb-text"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+  </button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next image">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+  </button>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const img = dlg.querySelector<HTMLImageElement>('.lb-img')!;
+    const count = dlg.querySelector<HTMLElement>('.lb-count')!;
+    const text = dlg.querySelector<HTMLElement>('.lb-text')!;
+    const prev = dlg.querySelector<HTMLButtonElement>('.lb-prev')!;
+    const next = dlg.querySelector<HTMLButtonElement>('.lb-next')!;
+    let group: HTMLAnchorElement[] = [];
+    let i = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (n: number) => {
+      i = (n + group.length) % group.length;
+      const a = group[i];
+      const thumb = a.querySelector('img');
+      img.src = a.href;
+      img.alt = thumb?.alt ?? '';
+      text.textContent = a.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ?? '';
+      count.textContent = group.length > 1 ? `${i + 1} / ${group.length}  ` : '';
+      // Warm the neighbours so arrowing through is instant.
+      if (group.length > 1) for (const k of [i - 1, i + 1]) new Image().src = group[(k + group.length) % group.length].href;
+    };
+
+    const open = (a: HTMLAnchorElement) => {
+      group = Array.from(a.closest('.grid')?.querySelectorAll<HTMLAnchorElement>('a.frame') ?? [a]);
+      dlg.classList.toggle('single', group.length < 2);
+      opener = a;
+      show(group.indexOf(a));
+      dlg.showModal();
+      document.documentElement.classList.add('lb-open');
+      // Let the phone/browser Back button close the viewer instead of leaving the page.
+      history.pushState({ lightbox: true }, '');
+    };
+
+    const finish = () => {
+      if (!dlg.open) return;
+      dlg.close();
+      document.documentElement.classList.remove('lb-open');
+      img.removeAttribute('src');
+      opener?.focus();
+    };
+    const close = () => (history.state?.lightbox ? history.back() : finish());
+
+    window.addEventListener('popstate', finish);
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a.frame');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      open(a);
+    });
+    dlg.querySelector('.lb-close')!.addEventListener('click', close);
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    // Clicking the dark area around the photo closes it.
+    dlg.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (t === dlg || t.classList.contains('lb-stage')) close();
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (group.length < 2) return;
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+    // Swipe left/right on touch screens.
+    let x0: number | null = null;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null || group.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    });
+  }
+</script>
+<style>
+  :global(html.lb-open) { overflow: hidden; }
+  .lightbox {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: rgba(0, 0, 0, 0.94); color: var(--fg);
+  }
+  .lightbox::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .lightbox[open] { display: block; }
+  .lb-stage {
+    margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 64px clamp(12px, 7vw, 88px) 20px;
+  }
+  .lb-img { max-width: 100%; max-height: calc(100% - 64px); width: auto; height: auto; object-fit: contain; background: var(--panel); }
+  .lb-cap { max-width: 72ch; text-align: center; font-size: 14px; color: var(--muted); }
+  .lb-count { font: 600 12px var(--mono); color: var(--fg); white-space: pre; }
+  .lb-btn {
+    position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+    background: rgba(20, 20, 20, 0.8); border: 1px solid var(--line); border-radius: 50%; color: var(--fg); cursor: pointer;
+  }
+  .lb-btn:hover { background: #222; border-color: #5a5a5a; }
+  .lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .single .lb-prev, .single .lb-next { display: none; }
+  @media (max-width: 600px) {
+    .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
+    .lb-stage { padding-bottom: 80px; }
+  }
+</style>

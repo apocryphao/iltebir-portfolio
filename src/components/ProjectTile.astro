@@ -48,6 +48,8 @@ const widths = [400, 700, 1000].filter((w) => w <= d.hero.width);
     .large .tag { font-size: 16px; max-width: 48ch; }
     .medium { grid-template-columns: 1fr 1fr; }
     .medium .media { order: 2; }
+    /* one line of tags; any that don't fit drop out whole instead of being cut */
+    .medium .tags { max-height: 1.3em; overflow: hidden; }
     .slim { grid-template-columns: 1fr 42%; }
     .slim .media { order: 2; }
     .slim .media :global(img) { object-fit: contain; padding: 6px; }

@@ -13,8 +13,8 @@ const { compact = false } = Astro.props;
     )}
   </div>
   <nav aria-label="Contact" class="links">
-    <a href="https://www.linkedin.com/in/iltebir-danwar-006194296">LinkedIn</a>
-    <a href="https://github.com/apocryphao">GitHub</a>
+    <a href="https://www.linkedin.com/in/iltebir-danwar-006194296" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/apocryphao" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:iltebir.danwar1@gmail.com">Email</a>
   </nav>
 </header>
@@ -22,10 +22,10 @@ const { compact = false } = Astro.props;
   .hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 20px; }
   .hdr.compact { align-items: center; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
   .name { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; margin: 0; }
-  .compact .name { font-size: 16px; letter-spacing: 0.14em; }
+  .compact .name { font-size: 16px; letter-spacing: 0.14em; padding: 12px 0; margin: -12px 0; }
   .line { margin: 6px 0 0; font-size: 15px; }
   .muted { color: var(--muted); }
   .links { display: flex; gap: 20px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .links a { text-decoration: none; border-bottom: 1px solid transparent; padding: 6px 0; }
+  .links a { text-decoration: none; border-bottom: 1px solid transparent; padding: 12px 0; }
   .links a:hover { border-bottom-color: var(--fg); }
 </style>

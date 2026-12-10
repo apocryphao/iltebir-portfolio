@@ -15,7 +15,7 @@ const sizes = variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-wid
     <div class="grid">
       {items.map((f, i) => (
         <figure>
-          <a href={full[i].src} class="frame">
+          <a href={full[i].src} class:list={['frame', { whole: variant === 'gallery' && f.src.format === 'png' }]}>
             <Image src={f.src} alt={f.alt} widths={[400, 800, 1200].filter((w) => w <= f.src.width)} sizes={sizes} format={f.src.format === 'svg' ? 'svg' : 'webp'} loading="lazy" decoding="async" />
           </a>
           <figcaption>{variant === 'progression' && <span class="step">{String(i + 1).padStart(2, '0')}</span>}{f.caption}</figcaption>
@@ -35,6 +35,9 @@ const sizes = variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-wid
   .data .frame { aspect-ratio: auto; background: transparent; padding: 8px; }
   .frame :global(img) { width: 100%; height: 100%; object-fit: contain; transition: opacity .2s; }
   .gallery .frame :global(img), .progression .frame :global(img) { object-fit: cover; }
+  /* drawings, diagrams and screenshots: show the whole thing */
+  .gallery .frame.whole :global(img) { object-fit: contain; padding: 6px; }
+  .frame { cursor: zoom-in; }
   .frame:hover :global(img) { opacity: .85; }
   figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .step { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
