@@ -1,0 +1,31 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<header class:list={['hdr', 'wrap', { compact }]}>
+  <div class="id">
+    {compact ? <a href="/" class="name">Iltebir Danwar</a> : <h1 class="name">Iltebir Danwar</h1>}
+    {!compact && (
+      <>
+        <p class="line">Space Engineering, York University · Avionics / PCB / Embedded</p>
+        <p class="line muted">Vehicle Integration Lead, Arbalest Rocketry · prev. Fluid &amp; DAQ Lead (Moose 1)</p>
+      </>
+    )}
+  </div>
+  <nav aria-label="Contact" class="links">
+    <a href="https://www.linkedin.com/in/iltebir-danwar-006194296">LinkedIn</a>
+    <a href="https://github.com/apocryphao">GitHub</a>
+    <a href="mailto:iltebir.danwar1@gmail.com">Email</a>
+  </nav>
+</header>
+<style>
+  .hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 20px; }
+  .hdr.compact { align-items: center; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .name { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; margin: 0; }
+  .compact .name { font-size: 16px; letter-spacing: 0.14em; }
+  .line { margin: 6px 0 0; font-size: 15px; }
+  .muted { color: var(--muted); }
+  .links { display: flex; gap: 20px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .links a { text-decoration: none; border-bottom: 1px solid transparent; padding: 6px 0; }
+  .links a:hover { border-bottom-color: var(--fg); }
+</style>
