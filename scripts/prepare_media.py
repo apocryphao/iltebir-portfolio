@@ -108,9 +108,31 @@ def process(src, rel, edge, opts):
     print(f"{rel:45s} {im.size[0]}x{im.size[1]} {len(data)//1024} KB")
 
 
+def make_og(src=D / "003_daq_2026-11-16_IMG_0403.jpg", dst=Path("src/assets/og.jpg")):
+    """1200x630 link-preview image: panel photo, darkened left side, name + focus."""
+    from PIL import ImageDraw, ImageFont
+
+    im = flatten(ImageOps.exif_transpose(Image.open(src)))
+    w, h = im.size
+    th = int(w * 630 / 1200)
+    top = int((h - th) * 0.45)
+    im = im.crop((0, top, w, top + th)).resize((1200, 630), Image.LANCZOS)
+    shade = Image.new("L", (1200, 630))
+    shade.putdata([min(230, max(0, 235 - x // 3, (y - 300) * 230 // 200)) for y in range(630) for x in range(1200)])
+    im = Image.composite(Image.new("RGB", im.size), im, shade)
+    d = ImageDraw.Draw(im)
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    d.text((64, 410), "ILTEBIR DANWAR", font=ImageFont.truetype(font, 64), fill="#ffffff")
+    d.text((66, 495), "Avionics · PCB · Data acquisition", font=ImageFont.truetype(font.replace("-Bold", ""), 30), fill="#d4d4d4")
+    im.save(dst, "JPEG", quality=82, optimize=True, progressive=True)
+    print("og.jpg", dst.stat().st_size // 1024, "KB")
+
+
+
 if __name__ == "__main__":
     missing = [str(s) for s, *_ in PICKS if not Path(s).exists()]
     if missing:
         sys.exit("missing sources:\n" + "\n".join(missing))
     for pick in PICKS:
         process(*pick)
+    make_og()

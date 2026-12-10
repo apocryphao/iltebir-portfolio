@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<Base title="Page not found" description="This page doesn't exist." path="/404">
+  <SiteHeader slot="header" compact />
+  <div class="wrap nf">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p><a href="/">← Back to all projects</a></p>
+  </div>
+</Base>
+<style>.nf { padding: 80px var(--pad); } h1 { font-size: 36px; text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 20px; }</style>
