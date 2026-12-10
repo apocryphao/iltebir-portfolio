@@ -1,0 +1,24 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: string; poster: ImageMetadata; alt: string; class?: string }
+const { src, poster, alt, class: cls } = Astro.props;
+const p = await getImage({ src: poster, width: 640, format: 'webp' });
+---
+<video class:list={['cad-loop', cls]} src={src} poster={p.src} muted playsinline loop preload="none" aria-label={alt} width={432} height={768}></video>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const vids = document.querySelectorAll<HTMLVideoElement>('video.cad-loop');
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+      }
+    }, { threshold: 0.25 });
+    window.addEventListener('load', () => vids.forEach((v) => io.observe(v)));
+  }
+</script>
+<style>
+  .cad-loop { width: 100%; height: 100%; object-fit: cover; background: #000; }
+</style>

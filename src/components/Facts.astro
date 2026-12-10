@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: CollectionEntry<'projects'>['data'] }
+const { data } = Astro.props;
+const rows: [string, string][] = [
+  ['Role', data.role],
+  ['Dates', data.dates],
+  ...(data.team ? ([['Team', data.team]] as [string, string][]) : []),
+  ['Tools', data.tools.join(' · ')],
+];
+---
+<dl class="facts">
+  {rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+  <div><dt>Status</dt><dd><span class:list={['chip', data.statusKind]}>{data.status}</span></dd></div>
+</dl>
+<style>
+  .facts { display: grid; gap: 14px; margin: 24px 0 0; }
+  .facts div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  dt { font: 600 11px/1.6 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: 0; font-size: 15px; }
+</style>

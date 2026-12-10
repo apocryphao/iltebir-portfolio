@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Facts from '../../components/Facts.astro';
+import Figures from '../../components/Figures.astro';
+import CadLoop from '../../components/CadLoop.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((p, i) => ({ params: { slug: p.id }, props: { project: p, next: projects[(i + 1) % projects.length] } }));
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Base title={data.title} description={data.tagline} image={data.hero} path={`/projects/${project.id}/`}>
+  <SiteHeader slot="header" compact />
+  <article class="wrap">
+    <a href="/" class="back">← All projects</a>
+    <div class="top">
+      <div class="intro">
+        <h1>{data.title}</h1>
+        <p class="tagline">{data.tagline}</p>
+        <Facts data={data} />
+        {data.links.length > 0 && <p class="links">{data.links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</p>}
+      </div>
+      <div class="hero">
+        {data.video && data.poster
+          ? <CadLoop src={data.video} poster={data.poster} alt={`CAD walkaround of ${data.title}`} />
+          : <Image src={data.hero} alt={data.heroAlt} widths={[480, 800, 1200].filter((w) => w <= data.hero.width)} sizes="(min-width: 900px) 560px, 100vw" format={data.hero.format === 'svg' ? 'svg' : 'webp'} loading="eager" fetchpriority="high" />}
+      </div>
+    </div>
+    <Figures items={data.progression} variant="progression" title="Progression" />
+    <div class="prose"><Content /></div>
+    <Figures items={data.data} variant="data" title="Test data" />
+    <Figures items={data.gallery} variant="gallery" title="Photos & drawings" />
+    <nav class="pager" aria-label="Next project">
+      <a href="/">← All projects</a>
+      <a href={`/projects/${next.id}/`}>Next: {next.data.title} →</a>
+    </nav>
+  </article>
+</Base>
+<style>
+  .back { display: inline-block; margin: 20px 0 8px; color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--fg); }
+  .top { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .top { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  h1 { font-size: clamp(30px, 4.4vw, 52px); text-transform: uppercase; letter-spacing: 0.04em; }
+  .tagline { font-size: 19px; color: var(--fg); margin: 14px 0 0; max-width: 46ch; }
+  .hero { background: var(--panel); border: 1px solid var(--line); max-height: 78vh; overflow: hidden; display: flex; justify-content: center; }
+  .hero :global(img) { width: 100%; max-height: 78vh; object-fit: contain; }
+  .hero :global(video) { max-height: 78vh; width: auto; aspect-ratio: 9 / 16; }
+  .links a { color: var(--fg); }
+  .prose { max-width: 72ch; margin-top: 56px; }
+  .prose :global(h2) { font: 600 12px/1.2 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 40px 0 14px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 20px; }
+  .prose :global(li) { margin: 8px 0; }
+  .prose :global(strong) { color: #fff; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .prose :global(td) { border-top: 1px solid var(--line); padding: 8px 12px 8px 0; }
+  .prose :global(td:first-child) { color: var(--muted); width: 40%; }
+  .prose :global(thead) { display: none; }
+  .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .pager a { text-decoration: none; }
+  .pager a:hover { text-decoration: underline; }
+</style>
