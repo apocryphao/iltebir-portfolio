@@ -22,11 +22,11 @@ progression:
     alt: Round blue flight computer board with a Teensy, IMU and barometer breakouts mounted on it.
     caption: Goose 4 flight computer · 2024–25 · built and integrated in the avionics bay.
   - src: ../../assets/circuit-boards/saber-lite-3d.png
-    alt: 3D render of the green Saber Lite board with an STM32, sensors, a LoRa module and screw terminals.
-    caption: Saber Lite · Jun–Aug 2025 · first fully custom SMT board.
+    alt: 3D render of the green Saber Lite TVC board with an STM32, sensors, TVC outputs and screw terminals.
+    caption: Saber Lite · Jan–Aug 2025 · TVC board, my first fully custom SMT design · not finished.
   - src: ../../assets/circuit-boards/tvc-fc-3d.png
     alt: 3D render of a rectangular flight computer with an SMA antenna connector and servo headers.
-    caption: TVC flight computer · Jan 2026 · next revision.
+    caption: TVC flight computer · Jan 2026 · next TVC revision · not finished.
   - src: ../../assets/circuit-boards/daq-pcb-3d.png
     alt: 3D render of the rocket DAQ board with its STM32H7 microcontroller, power section and USB-C port.
     caption: Rocket DAQ board · Nov 2026 – now · in layout.
@@ -48,9 +48,9 @@ gallery:
 ## The boards
 
 1. **Goose 4 flight computer (2024–25).** For Arbalest's two-stage solid rocket: round, double-sided boards stacked in the avionics bay, carrying a Teensy with BMP280 and BNO055 breakouts. I led it from design through several revisions to assembly, testing and integration with the bay, while I was still studying IT.
-2. **Saber Lite (Jun–Aug 2025).** My first fully custom SMT board, in Altium: STM32, BNO055 IMU, BME280 barometer, RFM95W LoRa, servo outputs and power regulation. Schematic, part selection and layout are done. Not fabricated.
-3. **TVC flight computer (Jan 2026).** The next revision, for the thrust-vector-control rocket, with an SMA antenna connector and servo headers. Not fabricated.
-4. **Rocket DAQ board (Nov 2026 – now).** Moves the test-stand control panel into the rocket as two boards. It uses an STM32H725 and M8 sensor connectors. The 24 V input is protected by a TVS diode and a TI TPS26632 eFuse, and the power budget is about 24 Wh. Currently in layout.
+2. **Saber Lite (Jan–Aug 2025).** A thrust-vector-control board and my first fully custom SMT design, in Altium: STM32, BNO055 IMU, BME280 barometer, TVC outputs and power regulation. Designed, but not finished.
+3. **TVC flight computer (Jan 2026).** The next TVC revision, adding a LoRa radio (SMA antenna connector) and servo headers. Also designed but not finished.
+4. **Rocket DAQ board (Nov 2026 – now).** Goes on the rocket's propulsion system. It reads the thermocouples and pressure transducers and passes that data to a separate board that drives the actuators. It uses an STM32H725 and M8 sensor connectors. The 24 V input is protected by a TVS diode and a TI TPS26632 eFuse, and the power budget is about 24 Wh. Currently in layout.
 
 ## What carried over
 

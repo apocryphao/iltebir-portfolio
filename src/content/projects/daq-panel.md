@@ -9,7 +9,7 @@ hero: ../../assets/daq-panel/hero-night-hotfire.jpg
 heroAlt: Grey control panel open in the field at night during the Elk hotfire, with the LabJack, PLC, terminal blocks and wiring on DIN rails.
 role: Electrical Ground Station Equipment Lead · Arbalest Rocketry
 dates: Mar 2026 – present
-tools: [LabJack T7, PLC, C++, Python, Teensy, LoRa, DIN rail, 24 V protection]
+tools: [LabJack, Actuation, PLC, C++, Python, Teensy, LoRa, DIN rail, 24 V protection]
 clip:
   src: /video/hotfire.mp4
   poster: ../../assets/daq-panel/hotfire-poster.jpg

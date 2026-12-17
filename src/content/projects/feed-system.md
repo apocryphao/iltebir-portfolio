@@ -12,7 +12,7 @@ poster: ../../assets/feed-system/cad-poster.jpg
 role: Fluid & DAQ Systems Lead (Feed System / DAQ Lead in the Final Design Report)
 dates: Aug 2025 – Aug 2026
 team: Two-person core team. I did the fluid system; my partner did the structure, engine and nozzle.
-tools: [SolidWorks, NASA GFSSP, P&ID, Line sizing, Leak / proof testing]
+tools: [SolidWorks, NASA GFSSP, P&ID, High-pressure plumbing, Leak / proof testing]
 links:
   - label: Moose 1 Final Design Report (PDF)
     href: /docs/moose1-final-design-report.pdf
