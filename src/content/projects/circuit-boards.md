@@ -37,6 +37,9 @@ gallery:
   - src: ../../assets/circuit-boards/goose4-bay-assembly.jpg
     alt: Hand holding the avionics bay sled with the round boards being fitted into the airframe.
     caption: Fitting the bay into the airframe.
+  - src: ../../assets/circuit-boards/goose4-stack-cad.png
+    alt: SolidWorks model of two round Goose 4 boards stacked on standoffs, with a voltage regulator, JST connectors, header pins, terminal blocks and an SMA connector.
+    caption: The Goose 4 board stack in SolidWorks.
   - src: ../../assets/circuit-boards/goose4-schematic.png
     alt: Schematic sheet for the Goose 4 flight computer.
     caption: Goose 4 schematic.

@@ -32,3 +32,11 @@ test('Rocket DAQ board: on the rocket propulsion, reads thermocouples and pressu
   const t = boardItem('Rocket DAQ board');
   for (const w of ['propulsion', 'thermocouples', 'pressure transducers', 'separate board']) assert.ok(t.includes(w), `missing "${w}" in: ${t}`);
 });
+
+test('Circuit Boards photos include the Goose 4 board-stack CAD, after the airframe fit photo', () => {
+  const figs = boards().querySelectorAll('section.gallery figure');
+  const i = figs.findIndex((f) => /goose4-stack-cad/.test(f.querySelector('a.frame').getAttribute('href')));
+  assert.ok(i >= 0, 'stack CAD missing');
+  assert.match(figs[i - 1].querySelector('figcaption').text, /airframe/);
+  assert.match(figs[i].querySelector('figcaption').text, /SolidWorks/);
+});
