@@ -91,3 +91,4 @@ gallery:
 - The pressure transducers tracked tank pressure on every attempt and **caught real problems between attempts**, including a leak and a tank mounted upside down.
 - The load cells didn't give usable thrust data because of how they were mounted. That's being fixed for the next test.
 - Still to add on v2: actuation tubing and quick-disconnect sensor connectors.
+- The DAQ design (sensors, ADCs, master/slave boards and the LoRa link) is section 7 of the team's [Moose 1 Final Design Report](/docs/moose1-final-design-report.pdf#page=47), which I co-authored.

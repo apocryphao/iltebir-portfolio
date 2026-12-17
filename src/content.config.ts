@@ -23,7 +23,7 @@ const projects = defineCollection({
       dates: z.string(),
       team: z.string().optional(),
       tools: z.array(z.string()),
-      links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+      links: z.array(z.object({ label: z.string(), href: z.string().regex(/^(https:\/\/|\/)/) })).default([]),
       progression: z.array(figure(image)).default([]),
       data: z.array(figure(image)).default([]),
       gallery: z.array(figure(image)).default([]),

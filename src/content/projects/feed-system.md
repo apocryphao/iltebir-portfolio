@@ -9,10 +9,13 @@ hero: ../../assets/feed-system/stand-built.jpg
 heroAlt: The finished Moose 1 test stand, with aluminium framing, propellant tanks, regulators and stainless plumbing.
 video: /video/cad-loop.mp4
 poster: ../../assets/feed-system/cad-poster.jpg
-role: Fluid & DAQ Systems Lead (Feed System / DAQ Lead in the Final Design Review)
+role: Fluid & DAQ Systems Lead (Feed System / DAQ Lead in the Final Design Report)
 dates: Aug 2025 – Aug 2026
 team: Two-person core team. I did the fluid system; my partner did the structure, engine and nozzle.
 tools: [SolidWorks, NASA GFSSP, P&ID, Line sizing, Leak / proof testing]
+links:
+  - label: Moose 1 Final Design Report (PDF)
+    href: /docs/moose1-final-design-report.pdf
 gallery:
   - src: ../../assets/feed-system/stand-built.jpg
     alt: The finished Moose 1 test stand with tanks, regulators and plumbing mounted.
@@ -54,5 +57,5 @@ gallery:
 
 ## Result
 
-- The stand is built and plumbed, and it's documented in the team's Launch Canada 2026 Final Design Review.
+- The stand is built and plumbed, and it's documented in the team's Launch Canada 2026 [Final Design Report](/docs/moose1-final-design-report.pdf). I'm one of its authors, listed as Feed System/DAQ Lead ([p. 4](/docs/moose1-final-design-report.pdf#page=4)), and the feed system is section 6 ([p. 37](/docs/moose1-final-design-report.pdf#page=37)).
 - This work fed straight into the [control and DAQ panel](/projects/daq-panel/) that instruments and actuates it.
