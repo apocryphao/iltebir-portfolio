@@ -7,7 +7,7 @@ order: 1
 tile: large
 hero: ../../assets/daq-panel/hero-night-hotfire.jpg
 heroAlt: Grey control panel open in the field at night during the Elk hotfire, with the LabJack, PLC, terminal blocks and wiring on DIN rails.
-role: Fluid & DAQ Systems Lead, then Electrical Ground Station Equipment Lead · Arbalest Rocketry
+role: Electrical Ground Station Equipment Lead · Arbalest Rocketry
 dates: Mar 2026 – present
 tools: [LabJack T7, PLC, C++, Python, Teensy, LoRa, DIN rail, 24 V protection]
 clip:
@@ -68,7 +68,7 @@ gallery:
 - **v1, hands-on.** Built the first panel myself on a tight budget: a Teensy, ADC dev boards, relay breakouts and a LoRa radio. I wrote the C++ ADC drivers and the LoRa packet packing and unpacking.
 - **v2, industrial.** Rebuilt it with DIN-rail parts, terminal blocks, and circuit and overcurrent protection, using hardware sponsored by LabJack and AutomationDirect.
 - **Sponsorship.** Secured about $4,000 in sponsorship from LabJack and AutomationDirect, covering the LabJack T7, PLC hardware, connectors and wiring.
-- **Led the v2 software.** I architected it and split the work. The team wrote it, first in C++ on low-cost PLCs programmed with the Arduino IDE, then in Python.
+- **Mentored the software team.** I didn't write the v2 software. I mentored the two teammates who did. I walked them through the architecture, what each valve and sensor does, what to watch out for, and how the GUI should look. They built it, first in C++ on low-cost PLCs programmed with the Arduino IDE, then in Python, and we met regularly for reviews along the way.
 - **Wired, tested and ran it** at the test site.
 
 ## Result

@@ -39,3 +39,16 @@ test('Feed System sponsorship line: ~$3,000 for regulators and discounts on fitt
   const t = sponsorLine('/projects/feed-system/');
   for (const w of ['$3,000', 'regulators', 'fittings', 'sensors']) assert.ok(t.includes(w), `missing "${w}" in: ${t}`);
 });
+
+test('DAQ page role is only Electrical Ground Station Equipment Lead at Arbalest', () => {
+  const html = readHtml('/projects/daq-panel/');
+  assert.ok(!/Fluid &amp; DAQ|Fluid & DAQ|DAQ Systems Lead/.test(html), 'old DAQ role still shown');
+  const facts = $(html).querySelectorAll('dd, td, .facts *').map((e) => e.text).join(' | ');
+  assert.match(facts, /Electrical Ground Station Equipment Lead\s*·\s*Arbalest Rocketry/);
+});
+
+test('DAQ page says Iltebir mentored the two people who wrote the v2 software', () => {
+  const li = $(readHtml('/projects/daq-panel/')).querySelectorAll('.prose li').map((l) => l.text).find((t) => /^Mentor/.test(t)) ?? '';
+  for (const w of ['two', 'architecture', 'valve', 'sensor', 'GUI', 'review']) assert.ok(li.includes(w), `missing "${w}" in: ${li}`);
+  assert.match(li, /didn['’]t write|did not write/);
+});
