@@ -36,15 +36,6 @@ gallery:
   - src: ../../assets/circuit-boards/saber-lite-layout.png
     alt: Red Altium layout view of the Saber Lite board showing component placement and routing.
     caption: Saber Lite layout.
-  - src: ../../assets/circuit-boards/tvc-fc-layout.png
-    alt: Altium layout of the TVC flight computer showing copper pours and routing.
-    caption: TVC flight computer layout.
-  - src: ../../assets/circuit-boards/daq-pcb-mcu.png
-    alt: Close-up render of the STM32H7 on the DAQ board with decoupling capacitors, crystal and two buttons.
-    caption: DAQ board MCU section.
-  - src: ../../assets/circuit-boards/daq-pcb-outline.png
-    alt: Board outline render of the DAQ board, shaped to fit the rocket's bulkhead.
-    caption: DAQ board outline fitted to the airframe.
 ---
 
 ## The boards
