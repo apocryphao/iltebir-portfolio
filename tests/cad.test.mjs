@@ -49,3 +49,32 @@ test('final renders sit on a dark gradient that fades to the page black at every
     }
   }
 });
+
+const builtCss = async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { ROOT } = await import('./helpers.mjs');
+  const dir = join(ROOT, 'dist/_astro');
+  const inline = [...readHtml('/projects/feed-system/').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  return [...inline, ...readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dir, f), 'utf8'))].join('\n');
+};
+
+test('opening a photo does not shift the page sideways (scrollbar space is reserved)', async () => {
+  assert.match(await builtCss(), /html\{[^}]*scrollbar-gutter:stable/);
+});
+
+test('CAD cards are straight: no rotation anywhere in the CAD section styles', async () => {
+  const cadRules = (await builtCss()).match(/[^}]*\.(steps|renders)[^{]*\{[^}]*\}/g) ?? [];
+  assert.ok(cadRules.length > 0, 'CAD styles not found');
+  for (const r of cadRules) assert.ok(!/rotate\(/.test(r), `rotated: ${r}`);
+});
+
+test('each CAD step card has its photo\'s own shape, so no edge is cropped', () => {
+  for (const a of page().querySelectorAll('section.cad .steps a.frame')) {
+    const img = a.querySelector('img');
+    const want = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+    const m = (a.getAttribute('style') ?? '').match(/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/);
+    assert.ok(m, `no aspect-ratio on ${a.getAttribute('href')}`);
+    assert.ok(Math.abs(m[1] / m[2] - want) < 0.01, `${a.getAttribute('href')}: ${m[1]}/${m[2]} vs ${want}`);
+  }
+});

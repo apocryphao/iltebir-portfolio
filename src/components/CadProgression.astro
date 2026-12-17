@@ -1,7 +1,8 @@
 ---
-// CAD progression: the design iterations as one numbered row, then the final
-// renders as their own row underneath. Both rows sit in one `.grid`, so the
-// lightbox steps through all of them in order.
+// CAD progression: the design iterations as one tight row of straight cards,
+// each in its photo's own shape (nothing cropped), then the final renders as
+// a dark strip where the hovered render opens up to fill most of the row.
+// Both rows sit in one `.grid`, so the lightbox steps through all of them.
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Fig { src: ImageMetadata; alt: string; caption: string }
@@ -10,17 +11,16 @@ const { title, steps, renders, rendersTitle } = Astro.props;
 const full = (f: Fig) => getImage({ src: f.src, width: Math.min(f.src.width, 1800), format: 'webp' });
 const stepsFull = await Promise.all(steps.map(full));
 const rendersFull = await Promise.all(renders.map(full));
-const w = (f: Fig) => [400, 800, 1200].filter((x) => x <= f.src.width);
 ---
 <section class="cad" aria-label={title}>
   <h2 class="eyebrow">{title}</h2>
   <div class="grid">
     <ol class="steps">
       {steps.map((f, i) => (
-        <li>
+        <li style={`flex-grow: ${(f.src.width / f.src.height).toFixed(3)}`}>
           <figure>
-            <a href={stepsFull[i].src} class="frame">
-              <Image src={f.src} alt={f.alt} widths={w(f)} sizes="(min-width: 900px) 220px, 62vw" format="webp" loading="lazy" decoding="async" />
+            <a href={stepsFull[i].src} class="frame" style={`aspect-ratio: ${f.src.width} / ${f.src.height}`}>
+              <Image src={f.src} alt={f.alt} widths={[400, 800].filter((w) => w <= f.src.width)} sizes="(min-width: 760px) 260px, 62vw" format="webp" loading="lazy" decoding="async" />
             </a>
             <figcaption><span class="n">{String(i + 1).padStart(2, '0')}</span>{f.caption}</figcaption>
           </figure>
@@ -34,7 +34,7 @@ const w = (f: Fig) => [400, 800, 1200].filter((x) => x <= f.src.width);
           {renders.map((f, i) => (
             <figure>
               <a href={rendersFull[i].src} class="frame">
-                <Image src={f.src} alt={f.alt} widths={w(f)} sizes="(min-width: 900px) 380px, 100vw" format="webp" loading="lazy" decoding="async" />
+                <Image src={f.src} alt={f.alt} widths={[600, 1000, 1600].filter((w) => w <= f.src.width)} sizes="(min-width: 760px) 760px, 100vw" format="webp" loading="lazy" decoding="async" />
               </a>
               <figcaption>{f.caption}</figcaption>
             </figure>
@@ -48,55 +48,70 @@ const w = (f: Fig) => [400, 800, 1200].filter((x) => x <= f.src.width);
   .cad { margin-top: 56px; }
   .cad h2 { margin-bottom: 18px; }
   figure { margin: 0; }
-  .frame { display: block; position: relative; overflow: hidden; cursor: zoom-in; }
-  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .frame { display: block; overflow: hidden; cursor: zoom-in; }
+  .frame :global(img) { width: 100%; height: 100%; }
+  figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }
   .n { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
   ol { list-style: none; margin: 0; padding: 0; }
-  .steps .frame { background: #fff; border: 1px solid #3a3a3a; aspect-ratio: 4 / 3; }
-  /* renders already fade to black at their edges, so no box around them */
-  .renders .frame { background: #000; aspect-ratio: 4 / 3; }
-  /* keep the whole render, black edges included, so overlaps melt together */
-  .renders .frame :global(img) { object-fit: contain; }
+
+  /* Row 1: CAD steps. Straight cards, each the shape of its own picture. */
+  .steps .frame { background: #fff; border: 1px solid #2e2e2e; }
+  .steps .frame :global(img) { object-fit: contain; }
 
   /* the split between the two rows */
-  .sub { margin: 80px 0 6px; }
+  .sub { margin: 88px 0 14px; }
 
-  /* Desktop: an overlapping collage. Cards keep a fixed height, so a hovered
-     card widens (and its neighbours give way) without moving anything below. */
+  /* Row 2: final renders. They fade to black at the edges, so no boxes. */
+  .renders .frame { background: #000; }
+  .renders .frame :global(img) { object-fit: cover; }
+
   @media (min-width: 760px) {
-    .steps, .renders { display: flex; align-items: flex-start; padding: 12px 0 4px; }
-    .steps li, .renders figure { flex: 1 1 0; min-width: 0; position: relative; }
-    .steps li + li { margin-left: -34px; }
-    .steps li:not(:last-child) figcaption { padding-right: 40px; }
-    .steps .frame { aspect-ratio: auto; height: clamp(150px, 15vw, 196px); box-shadow: 0 10px 24px rgba(0, 0, 0, .7); }
-    .steps li:nth-child(1) .frame { transform: rotate(-2deg) translateY(6px); }
-    .steps li:nth-child(2) .frame { transform: rotate(1.5deg); }
-    .steps li:nth-child(3) .frame { transform: rotate(-1deg) translateY(4px); }
-    .steps li:nth-child(4) .frame { transform: rotate(2deg); }
-    .steps li:nth-child(5) .frame { transform: rotate(-1.5deg) translateY(6px); }
+    /* all steps share one height; widths follow each picture's shape */
+    .steps { display: flex; gap: 12px; align-items: flex-start; padding-top: 10px; }
+    .steps li { flex-basis: 0; flex-shrink: 1; min-width: 0; position: relative; }
 
-    .renders figure + figure { margin-left: -80px; }
-    .renders figure:not(:last-child) figcaption { padding-right: 90px; }
-    .renders figure:not(:first-child) figcaption { padding-left: 80px; }
-    .renders figure:nth-child(2) { z-index: 1; }
-    .renders .frame { aspect-ratio: auto; height: clamp(250px, 27vw, 340px); }
+    /* --h is the strip height; a render shown whole at that height is --h × 1.293 wide */
+    .renders { --h: clamp(320px, 44vw, 580px); display: flex; height: var(--h); container-type: inline-size; }
+    .renders figure { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+    .renders .frame { position: absolute; inset: 0; }
+    /* soften each panel's sides into the black so neighbours never meet in a hard line */
+    .renders .frame { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+    /* caption over the dark bottom of the picture, fixed width so it never re-wraps */
+    .renders figcaption {
+      /* a third of the strip (cqi), which stays constant while panels resize */
+      position: absolute; left: 22px; bottom: 16px; width: min(300px, calc(33.3cqi - 44px)); margin: 0;
+      z-index: 1; color: var(--fg); text-shadow: 0 1px 8px #000, 0 0 2px #000; pointer-events: none;
+    }
+    /* soft dark fade behind the caption so it reads over bright parts */
+    .renders figure::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; pointer-events: none;
+      background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, .45) 45%, transparent);
+    }
+  }
+
+  @media (min-width: 760px) and (hover: hover) {
+    /* the hovered render opens up to fill most of the row, the others narrow */
+    /* the hovered render opens to its full width at this height: the whole picture, never rescaled */
+    .renders figure:is(:hover, :focus-within) { flex: 0 0 calc(var(--h) * 1.293); }
+    .renders:is(:hover, :focus-within) figure:not(:hover, :focus-within) :global(img) { opacity: .4; }
+    .renders:is(:hover, :focus-within) figure:not(:hover, :focus-within) figcaption { opacity: 0; }
+
+    .steps li:is(:hover, :focus-within) { z-index: 2; }
+    .steps li:is(:hover, :focus-within) .frame { transform: translateY(-6px) scale(1.06); box-shadow: 0 16px 36px rgba(0, 0, 0, .8); border-color: #555; }
   }
 
   @media (min-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .steps li, .renders figure { transition: flex-grow .4s ease; }
-    .frame { transition: transform .35s ease, box-shadow .35s ease; }
-    .steps li:is(:hover, :focus-within) { flex-grow: 1.9; z-index: 5; }
-    .renders figure:is(:hover, :focus-within) { flex-grow: 1.5; z-index: 5; }
-    .steps li:is(:hover, :focus-within) .frame { transform: rotate(0) translateY(-10px) scale(1.05); box-shadow: 0 22px 44px rgba(0, 0, 0, .85); }
-    .renders figure:is(:hover, :focus-within) .frame { transform: translateY(-8px) scale(1.04); }
+    .steps .frame { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, border-color .3s ease; }
+    .renders figure { transition: flex .55s cubic-bezier(.22, .8, .24, 1); }
+    .renders .frame :global(img), .renders figcaption { transition: opacity .35s ease; }
   }
 
   /* Phones: steps as one swipeable row, renders stacked */
   @media (max-width: 759px) {
-    .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-    .steps li { scroll-snap-align: start; }
-    .renders { display: grid; gap: 20px; }
-    .sub { margin-top: 56px; }
+    .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .steps li { scroll-snap-align: start; flex-grow: 0 !important; }
+    .renders { display: grid; gap: 22px; }
+    .renders .frame { aspect-ratio: 1600 / 1237; }
+    .sub { margin-top: 60px; }
   }
 </style>

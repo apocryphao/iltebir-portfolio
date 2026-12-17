@@ -84,7 +84,7 @@ def flatten(im, bg_color=(0, 0, 0)):
     return im.convert("RGB")
 
 
-def on_dark_gradient(im, light=(0.40, 0.42), peak=(92, 96, 108)):
+def on_dark_gradient(im, light=(0.46, 0.42), peak=(92, 96, 108)):
     """Composite a transparent render onto a soft light that falls off to pure
     black, then fade every edge to black so it melts into the page (#000)."""
     import numpy as np
@@ -101,7 +101,7 @@ def on_dark_gradient(im, light=(0.40, 0.42), peak=(92, 96, 108)):
     out = fg[..., :3] * a + bg * (1 - a)
     # rounded-rectangle vignette: black at every edge, soft corners, wide falloff
     r = (np.abs((x - 0.5) / 0.5) ** 4 + np.abs((y - 0.5) / 0.5) ** 4) ** 0.25
-    t = np.clip((1.0 - r) / 0.2, 0, 1)
+    t = np.clip((1.0 - r) / 0.14, 0, 1)
     out *= (t * t * (3 - 2 * t))[..., None]
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
 
