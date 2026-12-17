@@ -19,6 +19,27 @@ const skills = ['C++', 'Python', 'MATLAB / Simulink', 'Altium Designer', 'STM32'
       <ul class="tags">{skills.map((s) => <li>{s}</li>)}</ul>
     </section>
   </div>
+  <script>
+    // Hover preview: the video is only fetched the first time someone hovers the tile,
+    // and the card only appears once it is actually playing (no empty black box).
+    const canPeek = window.matchMedia('(hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference)');
+    for (const tile of document.querySelectorAll<HTMLAnchorElement>('a.tile')) {
+      const peek = tile.querySelector<HTMLElement>('.peek');
+      const v = peek?.querySelector('video');
+      if (!peek || !v) continue;
+      v.addEventListener('playing', () => peek.classList.add('ready'));
+      const start = () => {
+        if (!canPeek.matches) return;
+        if (!v.getAttribute('src')) v.src = v.dataset.src!;
+        v.play().catch(() => {});
+      };
+      const stop = () => v.pause();
+      tile.addEventListener('pointerenter', start);
+      tile.addEventListener('focus', start);
+      tile.addEventListener('pointerleave', stop);
+      tile.addEventListener('blur', stop);
+    }
+  </script>
 </Base>
 <style>
   .tiles { display: grid; gap: 14px; grid-template-columns: 1fr; }

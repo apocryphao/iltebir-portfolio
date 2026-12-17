@@ -15,6 +15,12 @@ clip:
   poster: ../../assets/daq-panel/hotfire-poster.jpg
   alt: Night video of the Elk engine static fire. A white plume vents from the nozzle, then the engine lights with a large fireball and keeps burning on the test stand.
   caption: Elk static fire, Nov 2026, the small liquid engine this panel controlled and instrumented. Unmute for sound.
+timelapse:
+  src: /video/daq-build-timelapse.mp4
+  preview: /video/daq-build-preview.mp4
+  poster: ../../assets/daq-panel/build-timelapse-poster.jpg
+  alt: Timelapse of me wiring and crimping the v2 panel. The grey enclosure is open with the DIN rails, red LabJack and terminal blocks inside, and wires are cut, crimped and landed.
+  caption: Wiring and crimping the v2 panel, as a timelapse.
 progression:
   - src: ../../assets/daq-panel/v1-box.jpg
     alt: First control box with a Teensy, relay modules and protoboards wired inside a grey enclosure.

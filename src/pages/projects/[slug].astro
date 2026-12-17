@@ -37,6 +37,15 @@ const { Content } = await render(project);
     <Figures items={data.data} variant="data" title="Test data" clip={data.clip} />
     <div class="prose"><Content /></div>
     <Figures items={data.gallery} variant="gallery" title="Photos & drawings" />
+    {data.timelapse && (
+      <section class="figs timelapse" aria-label="Build timelapse">
+        <h2 class="eyebrow">Build timelapse</h2>
+        <figure>
+          <CadLoop src={data.timelapse.src} poster={data.timelapse.poster} alt={data.timelapse.alt} width={480} height={854} controls posterWidth={540} />
+          <figcaption>{data.timelapse.caption}</figcaption>
+        </figure>
+      </section>
+    )}
     <nav class="pager" aria-label="Next project">
       <a href="/">← All projects</a>
       <a href={`/projects/${next.id}/`}>Next: {next.data.title} →</a>
@@ -64,6 +73,15 @@ const { Content } = await render(project);
   .prose :global(td) { border-top: 1px solid var(--line); padding: 8px 12px 8px 0; }
   .prose :global(td:first-child) { color: var(--muted); width: 40%; }
   .prose :global(thead) { display: none; }
+  .timelapse { margin-top: 56px; }
+  .timelapse h2 { margin-bottom: 16px; }
+  .timelapse figure { margin: 0; display: grid; gap: 12px; justify-items: start; }
+  .timelapse :global(video) { width: 100%; height: auto; max-height: 78vh; aspect-ratio: 9 / 16; object-fit: contain; border: 1px solid var(--line); }
+  .timelapse figcaption { font-size: 14px; color: var(--muted); }
+  @media (min-width: 900px) {
+    .timelapse figure { grid-template-columns: auto minmax(0, 36ch); align-items: end; gap: 24px; }
+    .timelapse :global(video) { width: auto; height: min(78vh, 720px); }
+  }
   .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); }
   .pager a { text-decoration: none; }
   .pager a:hover { text-decoration: underline; }

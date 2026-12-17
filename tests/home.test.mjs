@@ -12,8 +12,8 @@ test('home links all projects in Layout A order', () => {
 });
 
 test('cad loop video is lazy, muted and never autoplays from markup', () => {
-  const v = $(readHtml('/')).querySelector('video');
-  assert.ok(v, 'no video on home');
+  const v = $(readHtml('/')).querySelector('video.cad-loop');
+  assert.ok(v, 'no CAD loop on home');
   for (const a of ['muted', 'playsinline', 'loop', 'poster']) assert.ok(v.hasAttribute(a), `missing ${a}`);
   assert.equal(v.getAttribute('preload'), 'none');
   assert.equal(v.hasAttribute('autoplay'), false);
@@ -26,7 +26,7 @@ test('home weight (html + css + eager images) is under 1 MB', () => {
   const files = [
     ...doc.querySelectorAll('link[rel="stylesheet"]').map((l) => l.getAttribute('href')),
     ...doc.querySelectorAll('img').filter((i) => i.getAttribute('loading') !== 'lazy').map((i) => i.getAttribute('src')),
-    ...doc.querySelectorAll('video').map((v) => v.getAttribute('poster')),
+    ...doc.querySelectorAll('video[poster]').map((v) => v.getAttribute('poster')),
   ];
   for (const f of files) bytes += statSync(join(DIST, decodeURI(f.split('?')[0]))).size;
   assert.ok(bytes < 1_000_000, `home is ${bytes} bytes`);

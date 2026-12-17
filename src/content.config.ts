@@ -17,6 +17,7 @@ const projects = defineCollection({
       heroAlt: z.string().min(8),
       video: z.string().optional(),
       poster: image().optional(),
+      timelapse: z.object({ src: z.string(), preview: z.string(), poster: image(), alt: z.string().min(20), caption: z.string() }).optional(),
       clip: z.object({ src: z.string(), poster: image(), alt: z.string().min(20), caption: z.string() }).optional(),
       role: z.string(),
       dates: z.string(),
