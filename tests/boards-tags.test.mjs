@@ -39,13 +39,13 @@ test('Circuit Boards photos keep the Goose 4 board-stack CAD, without repeating 
   assert.ok(!hrefs.some((h) => /goose4-(bay-assembly|avionics-bay)/.test(h)), 'bay photos still in the gallery');
 });
 
-test('Goose 4 row: breadboard to rocket, five photos in order, no renders strip', () => {
+test('Goose 4 row: breadboard to rocket, six photos in order, no renders strip', () => {
   const sec = boards().querySelector('section.cad');
   assert.ok(sec, 'Goose 4 row missing');
   assert.match(sec.querySelector('h2').text, /Goose 4/);
   const hrefs = sec.querySelectorAll('.steps a.frame').map((a) => a.getAttribute('href'));
-  const order = ['goose4-breadboard', 'goose4-layout', 'goose4-boards', 'goose4-bay-assembly', 'goose4-avionics-bay'];
-  assert.equal(hrefs.length, 5);
+  const order = ['goose4-breadboard', 'goose4-layout', 'goose4-boards', 'goose4-bay-assembly', 'goose4-avionics-bay', 'goose4-bay-recovery'];
+  assert.equal(hrefs.length, 6);
   order.forEach((n, k) => assert.match(hrefs[k], new RegExp(n), `step ${k + 1} should be ${n}`));
   assert.equal(sec.querySelectorAll('.renders').length, 0);
   assert.match(sec.querySelectorAll('figcaption')[0].text, /[Bb]readboard/);

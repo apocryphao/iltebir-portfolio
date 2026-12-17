@@ -48,6 +48,9 @@ cad:
     - src: ../../assets/circuit-boards/goose4-avionics-bay.jpg
       alt: The finished Goose 4 avionics bay standing upright outdoors, with the stacked round boards between the printed sections.
       caption: Integrated in the avionics bay.
+    - src: ../../assets/circuit-boards/goose4-bay-recovery.jpg
+      alt: The Goose 4 avionics bay lying among orange recovery webbing and parachutes, with the stacked round boards, wiring and antennas visible between the black printed sections.
+      caption: The bay with the rocket's recovery harness and parachutes.
 gallery:
   - src: ../../assets/circuit-boards/goose4-stack-cad.png
     alt: SolidWorks model of two round Goose 4 boards stacked on standoffs, with a voltage regulator, JST connectors, header pins, terminal blocks and an SMA connector.
