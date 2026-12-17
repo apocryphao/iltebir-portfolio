@@ -23,20 +23,32 @@ progression:
     caption: Goose 4 flight computer · 2024–25 · built and integrated in the avionics bay.
   - src: ../../assets/circuit-boards/saber-lite-3d.png
     alt: 3D render of the green Saber Lite TVC board with an STM32, sensors, TVC outputs and screw terminals.
-    caption: Saber Lite · Jan–Aug 2025 · TVC board, my first fully custom SMT design · not finished.
+    caption: Saber Lite · Jan–Aug 2025 · TVC board, my first fully custom SMT design.
   - src: ../../assets/circuit-boards/tvc-fc-3d.png
     alt: 3D render of a rectangular flight computer with an SMA antenna connector and servo headers.
-    caption: TVC flight computer · Jan 2026 · next TVC revision · not finished.
+    caption: TVC flight computer · Jan 2026 · next TVC revision, adding a LoRa radio.
   - src: ../../assets/circuit-boards/daq-pcb-3d.png
     alt: 3D render of the rocket DAQ board with its STM32H7 microcontroller, power section and USB-C port.
     caption: Rocket DAQ board · Nov 2026 – now · in layout.
+cad:
+  title: Goose 4, breadboard to rocket
+  steps:
+    - src: ../../assets/circuit-boards/goose4-breadboard.jpg
+      alt: Breadboard with a Teensy, BNO055 IMU, BMP280 barometer, SPI flash card and a 900 MHz LoRa radio with its antenna, wired together.
+      caption: Breadboard prototype. Teensy, IMU, barometer, flash storage and LoRa radio.
+    - src: ../../assets/circuit-boards/goose4-layout.png
+      alt: PCB layout of the round Goose 4 board, with the Teensy footprint, breakout headers, mounting holes and the team's names on the silkscreen.
+      caption: Round board laid out to fit the airframe.
+    - src: ../../assets/circuit-boards/goose4-boards.jpg
+      alt: Two assembled round flight computer boards on a blue mat, a green Rev A from December 2024 and a blue later revision, each with a Teensy and sensor breakouts.
+      caption: Assembled. Rev A (green, Dec 2024) and the next revision (blue).
+    - src: ../../assets/circuit-boards/goose4-bay-assembly.jpg
+      alt: Hand holding the avionics bay with the round boards stacked on standoffs between the printed sled sections.
+      caption: Boards stacked and fitted into the bay.
+    - src: ../../assets/circuit-boards/goose4-avionics-bay.jpg
+      alt: The finished Goose 4 avionics bay standing upright outdoors, with the stacked round boards between the printed sections.
+      caption: Integrated in the avionics bay.
 gallery:
-  - src: ../../assets/circuit-boards/goose4-avionics-bay.jpg
-    alt: Goose 4 avionics bay with the stacked round boards, held upright outdoors.
-    caption: Goose 4 avionics bay.
-  - src: ../../assets/circuit-boards/goose4-bay-assembly.jpg
-    alt: Hand holding the avionics bay sled with the round boards being fitted into the airframe.
-    caption: Fitting the bay into the airframe.
   - src: ../../assets/circuit-boards/goose4-stack-cad.png
     alt: SolidWorks model of two round Goose 4 boards stacked on standoffs, with a voltage regulator, JST connectors, header pins, terminal blocks and an SMA connector.
     caption: The Goose 4 board stack in SolidWorks.

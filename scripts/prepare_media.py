@@ -64,6 +64,10 @@ PICKS = [
     (M / "user" / "daq-box-at-test-site.jpg", "daq-panel/at-test-site.jpg", 1600, {}),
     (M / "user" / "goose4-stack-cad.png", "circuit-boards/goose4-stack-cad.png", 1600, {"crop": (310 / 1971, 0, 1, 980 / 1011)}),  # SolidWorks UI cropped off
     (M / "user" / "daq-v1-top.png", "daq-panel/v1-top.jpg", 1600, {}),  # only a 364px copy so far
+    # Goose 4, breadboard to rocket (Iltebir's photos)
+    (M / "user" / "goose4-breadboard.jpg", "circuit-boards/goose4-breadboard.jpg", 1600, {}),
+    (M / "user" / "goose4-layout.png", "circuit-boards/goose4-layout.png", 1600, {}),  # only a 294px screenshot
+    (M / "user" / "goose4-boards.jpg", "circuit-boards/goose4-boards.jpg", 1600, {"crop": (0, 0, 0.93, 1)}),  # breadboard edge cropped off
     # Feed System CAD progression (Iltebir, in design order) and the three final renders
     (M / "user" / "cad" / "step-1.png", "feed-system/cad-step-1.jpg", 1600, {"bg": (255, 255, 255)}),
     (M / "user" / "cad" / "step-2.png", "feed-system/cad-step-2.jpg", 1600, {"bg": (255, 255, 255)}),

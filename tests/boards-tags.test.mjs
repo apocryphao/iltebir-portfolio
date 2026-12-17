@@ -33,10 +33,27 @@ test('Rocket DAQ board: on the rocket propulsion, reads thermocouples and pressu
   for (const w of ['propulsion', 'thermocouples', 'pressure transducers', 'separate board']) assert.ok(t.includes(w), `missing "${w}" in: ${t}`);
 });
 
-test('Circuit Boards photos include the Goose 4 board-stack CAD, after the airframe fit photo', () => {
-  const figs = boards().querySelectorAll('section.gallery figure');
-  const i = figs.findIndex((f) => /goose4-stack-cad/.test(f.querySelector('a.frame').getAttribute('href')));
-  assert.ok(i >= 0, 'stack CAD missing');
-  assert.match(figs[i - 1].querySelector('figcaption').text, /airframe/);
-  assert.match(figs[i].querySelector('figcaption').text, /SolidWorks/);
+test('Circuit Boards photos keep the Goose 4 board-stack CAD, without repeating the bay photos from the Goose 4 row', () => {
+  const hrefs = boards().querySelectorAll('section.gallery a.frame').map((a) => a.getAttribute('href'));
+  assert.ok(hrefs.some((h) => /goose4-stack-cad/.test(h)), 'stack CAD missing');
+  assert.ok(!hrefs.some((h) => /goose4-(bay-assembly|avionics-bay)/.test(h)), 'bay photos still in the gallery');
+});
+
+test('Goose 4 row: breadboard to rocket, five photos in order, no renders strip', () => {
+  const sec = boards().querySelector('section.cad');
+  assert.ok(sec, 'Goose 4 row missing');
+  assert.match(sec.querySelector('h2').text, /Goose 4/);
+  const hrefs = sec.querySelectorAll('.steps a.frame').map((a) => a.getAttribute('href'));
+  const order = ['goose4-breadboard', 'goose4-layout', 'goose4-boards', 'goose4-bay-assembly', 'goose4-avionics-bay'];
+  assert.equal(hrefs.length, 5);
+  order.forEach((n, k) => assert.match(hrefs[k], new RegExp(n), `step ${k + 1} should be ${n}`));
+  assert.equal(sec.querySelectorAll('.renders').length, 0);
+  assert.match(sec.querySelectorAll('figcaption')[0].text, /[Bb]readboard/);
+});
+
+test('Progression 02 and 03 captions no longer say "not finished"', () => {
+  const caps = boards().querySelectorAll('section.progression figcaption').map((c) => c.text);
+  assert.match(caps[1], /Saber Lite/);
+  assert.match(caps[2], /TVC flight computer/);
+  for (const c of caps.slice(1, 3)) assert.doesNotMatch(c, /not finished/i);
 });
