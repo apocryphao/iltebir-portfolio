@@ -11,12 +11,31 @@ role: Electrical Team Lead, then Electrical Ground Station Equipment Lead · Arb
 dates: Oct 2024 – present
 tools: [Altium Designer, STM32, Teensy, I²C / SPI, LoRa, Power design]
 timelapse:
-  title: Assembly
+  title: Assembly and launch
   src: /video/goose4-assembly-timelapse.mp4
   preview: /video/goose4-assembly-preview.mp4
   poster: ../../assets/circuit-boards/goose4-assembly-poster.jpg
   alt: Video of me placing parts on a round Goose 4 board with tweezers under a digital microscope, whose screen shows each component being set onto its pads.
   caption: Placing parts on a Goose 4 board under the microscope, Feb 2025.
+  launches:
+    - src: /video/launch-pad.mp4
+      poster: ../../assets/circuit-boards/launch-pad-poster.jpg
+      alt: Pad camera view of the rocket on its launch tower under a cloudy sky, lifting off in a burst of flame and dust.
+      caption: Liftoff, from the pad camera.
+      label: the pad camera clip
+      aspect: 1
+    - src: /video/launch-ground.mp4
+      poster: ../../assets/circuit-boards/launch-ground-poster.jpg
+      alt: Phone video from the ground as the rocket leaves the tower, then panning up to follow it into a clear blue sky.
+      caption: Leaving the tower, tracked from the ground.
+      label: the ground camera clip
+      aspect: 0.5625
+    - src: /video/launch-onboard.mp4
+      poster: ../../assets/circuit-boards/launch-onboard-poster.jpg
+      alt: Onboard camera looking down the white rocket body as it climbs over forest, then tumbling under the recovery streamer.
+      caption: Onboard camera, through the climb and recovery.
+      label: the onboard camera clip
+      aspect: 1
 progression:
   - src: ../../assets/circuit-boards/goose4-board.jpg
     alt: Round blue flight computer board with a Teensy, IMU and barometer breakouts mounted on it.

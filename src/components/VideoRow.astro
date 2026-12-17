@@ -1,0 +1,95 @@
+---
+// A row of clips that play together, muted, once the row scrolls into view. Each card is its
+// clip's own shape (or a square crop for wide clips), eases forward a little on hover, and opens
+// full screen on click, where the whole frame shows with controls and sound.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Clip { src: string; poster: ImageMetadata; alt: string; caption: string; aspect: number; label: string }
+interface Props { title: string; clips: Clip[] }
+const { title, clips } = Astro.props;
+const posters = await Promise.all(clips.map((c) => getImage({ src: c.poster, width: Math.min(540, c.poster.width), format: 'webp' })));
+---
+<section class="figs timelapse vrow" aria-label={title}>
+  <h2 class="eyebrow">{title}</h2>
+  <ol class="clips">
+    {clips.map((c, i) => (
+      <li style={`flex-grow: ${c.aspect.toFixed(3)}; --a: ${c.aspect.toFixed(3)}`}>
+        <figure>
+          <div class="frame" style={`aspect-ratio: ${c.aspect.toFixed(4)}`}>
+            <video src={c.src} poster={posters[i].src} muted playsinline loop preload="none" aria-label={c.alt}></video>
+            <button class="fs" type="button" aria-label={`Play ${c.label} full screen`}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+            </button>
+          </div>
+          <figcaption><span class="n">{String(i + 1).padStart(2, '0')}</span>{c.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ol>
+</section>
+<script>
+  type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+  for (const row of document.querySelectorAll<HTMLElement>('.vrow')) {
+    const vids = [...row.querySelectorAll<FsVideo>('video')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let started = false;
+    // Play them all together while the row is on screen; start in sync the first time.
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (document.fullscreenElement) return;
+        if (e.isIntersecting) {
+          for (const v of vids) { v.preload = 'auto'; if (!started) v.currentTime = 0; v.play().catch(() => {}); }
+          started = true;
+        } else vids.forEach((v) => v.pause());
+      }, { threshold: 0.2 }).observe(row);
+    }
+    for (const v of vids) {
+      const open = () => {
+        v.preload = 'auto';
+        if (v.requestFullscreen) v.requestFullscreen().then(() => { v.muted = false; v.play().catch(() => {}); }).catch(() => v.webkitEnterFullscreen?.());
+        else v.webkitEnterFullscreen?.(); // iPhone Safari: native player, with its own controls and sound
+      };
+      v.closest('.frame')!.querySelector('button.fs')!.addEventListener('click', open);
+    }
+    // Full screen gets controls and sound; back in the row it is muted and plain again.
+    document.addEventListener('fullscreenchange', () => {
+      for (const v of vids) {
+        const on = document.fullscreenElement === v;
+        v.controls = on;
+        if (!on) { v.muted = true; if (started && !reduce) v.play().catch(() => {}); }
+      }
+    });
+  }
+</script>
+<style>
+  .vrow { margin-top: 56px; }
+  .vrow h2 { margin-bottom: 18px; }
+  .clips { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; align-items: flex-start; }
+  .clips li { flex-basis: 0; min-width: 0; }
+  figure { margin: 0; }
+  .frame { position: relative; overflow: hidden; background: #000; border: 1px solid #2e2e2e; }
+  video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  video:fullscreen { object-fit: contain; }
+  /* The whole card is the full-screen button; its icon shows in the corner. */
+  .fs { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; color: #fff; }
+  .fs svg { position: absolute; right: 8px; bottom: 8px; padding: 6px; box-sizing: content-box; border-radius: 4px; background: rgba(0, 0, 0, .55); opacity: .8; transition: opacity .2s ease; }
+  .fs:hover svg, .fs:focus-visible svg { opacity: 1; }
+  .fs:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+  figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .n { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .frame { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+    .clips li { transition: opacity .35s ease; }
+    .clips li:hover .frame, .clips li:focus-within .frame { transform: scale(1.04); box-shadow: 0 16px 36px rgba(0, 0, 0, .75); }
+    .clips:hover li:not(:hover) { opacity: .75; }
+    .clips li:hover { position: relative; z-index: 2; }
+  }
+
+  /* Phones: one swipeable row at a fixed height */
+  @media (max-width: 759px) {
+    .clips { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .clips li { flex: 0 0 auto; width: calc(300px * var(--a, 1)); scroll-snap-align: start; }
+    .frame { height: 300px; }
+  }
+</style>

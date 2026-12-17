@@ -51,7 +51,8 @@ test('DAQ and Circuit Boards pages end with their build clip, after the photos',
     assert.ok(sec, `${slug}: no timelapse section`);
     const v = sec.querySelector('video');
     assert.equal(v.getAttribute('src'), `/video/${clip}-timelapse.mp4`);
-    for (const a of ['controls', 'muted', 'playsinline', 'poster']) assert.ok(v.hasAttribute(a), `${slug}: video missing ${a}`);
+    for (const a of ['muted', 'playsinline', 'poster']) assert.ok(v.hasAttribute(a), `${slug}: video missing ${a}`);
+    assert.ok(v.hasAttribute('controls') || sec.querySelector('button.fs'), `${slug}: no way to get controls or full screen`);
     assert.equal(v.getAttribute('preload'), 'none');
     assert.ok((v.getAttribute('aria-label') ?? '').length > 20);
     const gallery = html.search(/aria-label="Photos (&amp;|&#38;) drawings"/);

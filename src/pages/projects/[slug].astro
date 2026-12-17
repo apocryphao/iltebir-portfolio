@@ -8,6 +8,7 @@ import Figures from '../../components/Figures.astro';
 import CadLoop from '../../components/CadLoop.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import CadProgression from '../../components/CadProgression.astro';
+import VideoRow from '../../components/VideoRow.astro';
 import Walkthrough from '../../components/Walkthrough.astro';
 
 export async function getStaticPaths() {
@@ -41,7 +42,13 @@ const { Content } = await render(project);
     {data.walkthrough && <Walkthrough {...data.walkthrough} />}
     <Figures items={data.gallery} variant="gallery" title="Photos & drawings" />
     {data.cad && <CadProgression {...data.cad} />}
-    {data.timelapse && (
+    {data.timelapse && data.timelapse.launches.length > 0 && (
+      <VideoRow title={data.timelapse.title} clips={[
+        { src: data.timelapse.src, poster: data.timelapse.poster, alt: data.timelapse.alt, caption: data.timelapse.caption, label: 'the assembly clip', aspect: data.timelapse.poster.width / data.timelapse.poster.height },
+        ...data.timelapse.launches,
+      ]} />
+    )}
+    {data.timelapse && data.timelapse.launches.length === 0 && (
       <section class="figs timelapse" aria-label={data.timelapse.title}>
         <h2 class="eyebrow">{data.timelapse.title}</h2>
         <figure>
