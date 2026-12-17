@@ -49,6 +49,12 @@ PICKS = [
     (M / "tvc/simulink.png", "tvc/simulink-model.png", 1600, {}),
     (M / "tvc/swingtwist.png", "tvc/swing-twist.png", 1600, {}),
     (M / "tvc/controller.png", "tvc/cascade-controller.png", 1600, {}),
+    (M / "tvc/attitude.png", "tvc/attitude-chain.png", 1800, {}),
+    (M / "tvc/qerror.png", "tvc/quaternion-error.png", 1800, {}),
+    (M / "tvc/axisangle.png", "tvc/axis-angle.png", 1800, {}),
+    (M / "tvc/actuator.png", "tvc/actuator.png", 1800, {}),
+    (M / "tvc/forces.png", "tvc/forces-moments.png", 1800, {}),
+    (M / "tvc/inertia.png", "tvc/mass-inertia.png", 1800, {}),
     # SAR radar simulation (dark-theme renders from the sim)
     (M / "sar/fig5.png", "sar-radar/object-map.png", 1400, {}),
     (M / "sar/fig3.png", "sar-radar/matched-filter.png", 1400, {}),

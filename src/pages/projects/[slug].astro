@@ -8,6 +8,7 @@ import Figures from '../../components/Figures.astro';
 import CadLoop from '../../components/CadLoop.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import CadProgression from '../../components/CadProgression.astro';
+import Walkthrough from '../../components/Walkthrough.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -37,6 +38,7 @@ const { Content } = await render(project);
     <Figures items={data.progression} variant="progression" title="Progression" />
     <Figures items={data.data} variant="data" title="Test data" clip={data.clip} />
     <div class="prose"><Content /></div>
+    {data.walkthrough && <Walkthrough {...data.walkthrough} />}
     <Figures items={data.gallery} variant="gallery" title="Photos & drawings" />
     {data.cad && <CadProgression {...data.cad} />}
     {data.timelapse && (
