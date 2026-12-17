@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const figure = (image: any) => z.object({ src: image(), alt: z.string().min(8), caption: z.string() });
+const figure = (image: any) => z.object({ src: image(), alt: z.string().min(8), caption: z.string(), wide: z.boolean().optional() });
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),

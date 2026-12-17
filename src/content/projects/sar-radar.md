@@ -11,6 +11,10 @@ role: Undergraduate research, York University
 dates: Nov 2026 – present
 tools: [Python, NumPy, Simulink, Signal processing]
 gallery:
+  - src: ../../assets/sar-radar/object-map.png
+    wide: true
+    alt: Map combining all five antenna stops. Red dots mark the true objects, green dots the antenna positions along the bottom, and blue circles the areas where the simulation estimates each object is.
+    caption: All five antenna stops combined into one map. Red dots are the real objects, green dots are the antenna stops, and the circles are where the simulation places each object, at the points that agree with every antenna's echoes.
   - src: ../../assets/sar-radar/matched-filter.png
     alt: Five stacked plots of matched-filter output against range, one per antenna position, each with sharp peaks at target ranges.
     caption: Matched-filter output at each antenna position.

@@ -2,14 +2,14 @@
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import CadLoop from './CadLoop.astro';
-interface Fig { src: ImageMetadata; alt: string; caption: string }
+interface Fig { src: ImageMetadata; alt: string; caption: string; wide?: boolean }
 interface Clip { src: string; poster: ImageMetadata; alt: string; caption: string }
 interface Props { items: Fig[]; variant: 'gallery' | 'progression' | 'data'; title: string; clip?: Clip }
 const { items, variant, title, clip } = Astro.props;
 const full = await Promise.all(
   items.map((f) => (f.src.format === 'svg' ? f.src : getImage({ src: f.src, width: Math.min(f.src.width, 1800), format: 'webp' }))),
 );
-const sizes = variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-width: 900px) 400px, 100vw';
+const sizes = (f: Fig) => f.wide ? '(min-width: 900px) 1100px, 100vw' : variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-width: 900px) 400px, 100vw';
 ---
 {(items.length > 0 || clip) && (
   <section class:list={['figs', variant]} aria-label={title}>
@@ -22,9 +22,9 @@ const sizes = variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-wid
         </figure>
       )}
       {items.map((f, i) => (
-        <figure>
+        <figure class:list={{ wide: f.wide }}>
           <a href={full[i].src} class:list={['frame', { whole: variant === 'gallery' && f.src.format === 'png' }]}>
-            <Image src={f.src} alt={f.alt} widths={[400, 800, 1200].filter((w) => w <= f.src.width)} sizes={sizes} format={f.src.format === 'svg' ? 'svg' : 'webp'} loading="lazy" decoding="async" />
+            <Image src={f.src} alt={f.alt} widths={[400, 800, 1200, 1600].filter((w) => w <= f.src.width)} sizes={sizes(f)} format={f.src.format === 'svg' ? 'svg' : 'webp'} loading="lazy" decoding="async" />
           </a>
           <figcaption>{variant === 'progression' && <span class="step">{String(i + 1).padStart(2, '0')}</span>}{f.caption}</figcaption>
         </figure>
@@ -39,7 +39,10 @@ const sizes = variant === 'data' ? '(min-width: 900px) 600px, 100vw' : '(min-wid
   .progression .grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .data .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   figure { margin: 0; }
-  .clip { grid-column: 1 / -1; }
+  .clip, .wide { grid-column: 1 / -1; }
+  /* a full-width figure shows the whole picture at its own shape */
+  .wide .frame { aspect-ratio: auto; }
+  .gallery .wide .frame :global(img) { height: auto; object-fit: contain; }
   .clip :global(video) { height: auto; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); }
   .frame { display: block; background: var(--panel); border: 1px solid var(--line); aspect-ratio: 4 / 3; overflow: hidden; }
   .data .frame { aspect-ratio: auto; background: transparent; padding: 8px; }
