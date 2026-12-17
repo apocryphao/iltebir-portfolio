@@ -29,8 +29,19 @@ test('DAQ and Circuit Boards tiles play their clip inside the tile picture, down
   }
 });
 
-test('only those two tiles get a hover clip', () => {
-  assert.equal($(readHtml('/')).querySelectorAll('.peek').length, 2);
+test('DAQ, Circuit Boards and Feed System are the only tiles with a hover reveal', () => {
+  assert.equal($(readHtml('/')).querySelectorAll('.peek').length, 3);
+});
+
+test('Feed System tile crossfades to a photo on hover, downloaded only when hovered', () => {
+  const peek = $(readHtml('/')).querySelector('a[href="/projects/feed-system/"] .media .peek');
+  assert.ok(peek, 'no hover photo on the Feed System tile');
+  assert.equal(peek.getAttribute('aria-hidden'), 'true');
+  assert.ok(!peek.querySelector('video'), 'Feed System should show a photo, not a clip');
+  const img = peek.querySelector('img');
+  assert.match(img.getAttribute('data-src') ?? '', /tank-in-lab.*\.webp/);
+  assert.match(img.getAttribute('data-srcset') ?? '', /\d+w/);
+  assert.ok(!img.hasAttribute('src') && !img.hasAttribute('srcset'), 'hover photo must not load with the page');
 });
 
 test('DAQ and Circuit Boards pages end with their build clip, after the photos', () => {

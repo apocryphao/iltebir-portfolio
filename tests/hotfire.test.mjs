@@ -30,3 +30,11 @@ test('hotfire clip has a caption and a text description', () => {
   assert.ok(fig.querySelector('figcaption').text.trim().length > 20);
   assert.ok((fig.querySelector('video').getAttribute('aria-label') ?? '').length > 20);
 });
+
+test('hotfire clip is the full video, not a cut of the end', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const ffmpeg = (await import('ffmpeg-static')).default;
+  const out = spawnSync(ffmpeg, ['-i', join(ROOT, 'public/video/hotfire.mp4')], { encoding: 'utf8' }).stderr;
+  const [, h, m, s] = out.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  assert.ok(+h * 3600 + +m * 60 + +s >= 11.5, `clip is only ${s} s`);
+});

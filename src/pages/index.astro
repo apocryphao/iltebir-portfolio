@@ -25,15 +25,24 @@ const skills = ['C++', 'Python', 'MATLAB / Simulink', 'Altium Designer', 'STM32'
     const canPeek = window.matchMedia('(hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference)');
     for (const tile of document.querySelectorAll<HTMLAnchorElement>('a.tile')) {
       const peek = tile.querySelector<HTMLElement>('.peek');
-      const v = peek?.querySelector('video');
-      if (!peek || !v) continue;
-      v.addEventListener('playing', () => peek.classList.add('ready'));
+      if (!peek) continue;
+      const v = peek.querySelector('video');
+      const img = peek.querySelector('img');
+      const ready = () => peek.classList.add('ready');
+      v?.addEventListener('playing', ready);
+      img?.addEventListener('load', ready);
       const start = () => {
         if (!canPeek.matches) return;
-        if (!v.getAttribute('src')) v.src = v.dataset.src!;
-        v.play().catch(() => {});
+        if (v) {
+          if (!v.getAttribute('src')) v.src = v.dataset.src!;
+          v.play().catch(() => {});
+        }
+        if (img && !img.getAttribute('src')) {
+          img.srcset = img.dataset.srcset!;
+          img.src = img.dataset.src!;
+        }
       };
-      const stop = () => v.pause();
+      const stop = () => v?.pause();
       tile.addEventListener('pointerenter', start);
       tile.addEventListener('focus', start);
       tile.addEventListener('pointerleave', stop);

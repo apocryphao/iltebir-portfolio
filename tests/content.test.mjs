@@ -22,3 +22,12 @@ test('v2 DAQ software is described as led, not written', () => {
   assert.doesNotMatch(html, /\b(I )?wrote the (PLC|v2|Python)/i);
   assert.match(html, /architect/i);
 });
+
+test('current role is Electrical Ground Station Equipment Lead, not Vehicle Integration Lead', () => {
+  for (const f of allHtmlFiles()) assert.ok(!/Vehicle Integration/i.test(readFileSync(f, 'utf8')), `${f} still says Vehicle Integration`);
+  assert.match(readHtml('/'), /Electrical Ground Station Equipment Lead/);
+});
+
+test('DAQ page mentions the ~$4,000 of sponsorship Iltebir secured', () => {
+  assert.match(readHtml('/projects/daq-panel/'), /\$4,000[^<]*sponsor|sponsor[^<]*\$4,000/i);
+});

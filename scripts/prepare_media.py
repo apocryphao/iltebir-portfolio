@@ -20,21 +20,15 @@ LIMIT = 600 * 1024
 PICKS = [
     # Engine control & DAQ panel
     (D / "003_daq_2026-11-16_IMG_0403.jpg", "daq-panel/hero-night-hotfire.jpg", 1600, {}),
-    (D / "000_daq_2026-12-05_IMG_0508.jpg", "daq-panel/gui-live-data.jpg", 1600, {}),
-    (D / "010_daq_2026-10-28_IMG_0307.jpg", "daq-panel/v2-wired.jpg", 1600, {}),
+    (D / "010_daq_2026-10-28_IMG_0307.jpg", "daq-panel/v2-wired.jpg", 1600, {"rotate": 180}),  # Iltebir: photo was upside down
     (D / "014_daq_2026-10-13_IMG_0244.jpg", "daq-panel/v2-din-rail-build.jpg", 1600, {}),
     (PIC / "DAQ_moose1/thankyou_email/IMG_3478.jpg", "daq-panel/v2-din-closeup.jpg", 1400, {}),
     (PIC / "DAQ_moose1/thankyou_email/IMG_0401.jpg", "daq-panel/field-setup.jpg", 1600, {}),
     (PIC / "DAQ_moose1/thankyou_email/20260910_193524.jpg", "daq-panel/labjack-t7.jpg", 1400, {}),
-    (M / "hotfire-data/2026-11-21_george_IMG_3560.png", "daq-panel/connector-plate.jpg", 1400, {}),
-    (D / "018_daq_2026-11-11_IMG_0353.png", "daq-panel/sensor-map.png", 1200, {}),
-    (D / "048_daq_2026-06-21_image.png", "daq-panel/block-diagram.png", 1200, {}),
     (D / "035_daq_2026-09-15_image.png", "daq-panel/panel-layout.png", 1800, {}),
     (PIC / "DAQ_moose1/DAQ_hardware_development.jpg", "daq-panel/v1-box.jpg", 1400, {}),
     (D / "041_daq_2026-08-13_IMG_5901.jpg", "daq-panel/v1-bench.jpg", 1400, {}),
-    (D / "044_daq_2026-07-08_image.png", "daq-panel/v1-enclosure-cad.jpg", 1200, {}),
-    (D / "055_daq_2026-03-19_IMG_5458.jpg", "daq-panel/v1-breadboard.jpg", 1200, {}),
-    (PIC / "launchCanada2026/IMG_5726.jpg", "daq-panel/v1-launch-canada.jpg", 1400, {}),
+    (PIC / "launchCanada2026/IMG_5726.jpg", "daq-panel/v1-launch-canada.jpg", 1400, {"crop": (0.08, 0.49, 0.80, 1.0)}),  # box + stand, not face (Iltebir)
     # Circuit boards
     (PIC / "PCB/1748823964368.jpeg", "circuit-boards/goose4-board.jpg", 1200, {}),
     (PIC / "PCB/1748823977946.jpeg", "circuit-boards/goose4-schematic.png", 1200, {}),
@@ -61,13 +55,17 @@ PICKS = [
     (M / "sar/fig3.png", "sar-radar/matched-filter.png", 1400, {}),
     (M / "sar/fig4.png", "sar-radar/range-circles.png", 1400, {}),
     (M / "sar/fig2.png", "sar-radar/pulse-echo.png", 1400, {}),
+    # sent by Iltebir 2026-12-17
+    (M / "user" / "daq-box-at-test-site.jpg", "daq-panel/at-test-site.jpg", 1600, {}),
+    (M / "user" / "engine-on-stand-render.webp", "feed-system/engine-on-stand-render.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "feed-tank-in-lab.jpg", "feed-system/tank-in-lab.jpg", 1400, {}),
 ]
 
 
-def flatten(im):
+def flatten(im, bg_color=(0, 0, 0)):
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
-        bg = Image.new("RGB", im.size, (0, 0, 0))
+        bg = Image.new("RGB", im.size, bg_color)
         bg.paste(im, mask=im.split()[-1])
         return bg
     return im.convert("RGB")
@@ -87,10 +85,16 @@ def encode(im, dst):
 
 def process(src, rel, edge, opts):
     im = ImageOps.exif_transpose(Image.open(src))
+    if opts.get("crop"):  # fractions of width/height: (left, top, right, bottom)
+        W, H = im.size
+        l, t, r, b = opts["crop"]
+        im = im.crop((int(l * W), int(t * H), int(r * W), int(b * H)))
     if opts.get("invert"):
         im = ImageOps.invert(flatten(im))
     else:
-        im = flatten(im)
+        im = flatten(im, opts.get("bg", (0, 0, 0)))
+    if opts.get("rotate"):
+        im = im.rotate(opts["rotate"], expand=True)
     im.thumbnail((edge, edge), Image.LANCZOS)
     dst = Path("src/assets") / rel
     dst.parent.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import CadLoop from './CadLoop.astro';
 interface Props { project: CollectionEntry<'projects'>; eager?: boolean; index: number }
@@ -7,12 +7,22 @@ const { project, eager = false, index } = Astro.props;
 const d = project.data;
 const sizes = d.tile === 'large' ? '(min-width: 900px) 700px, 100vw' : '(min-width: 900px) 420px, 100vw';
 const widths = [400, 700, 1000].filter((w) => w <= d.hero.width);
+// Hover photo: URLs are only put on the <img> by the page script on first hover.
+const hp = d.hoverPhoto;
+const hpImgs = hp ? await Promise.all([400, 700, 1000].filter((w) => w <= hp.src.width).map((w) => getImage({ src: hp.src, width: w, format: 'webp' }))) : [];
+const hpSrcset = hpImgs.map((g) => `${g.src} ${g.attributes.width}w`).join(', ');
 ---
 <a href={`/projects/${project.id}/`} class:list={['tile', d.tile, { video: !!d.video }]}>
   <div class="media">
     {d.video && d.poster
       ? <CadLoop src={d.video} poster={d.poster} alt={`CAD walkaround of the ${d.title}`} />
       : <Image src={d.hero} alt={d.heroAlt} widths={widths} sizes={sizes} format="webp" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager && d.tile === 'large' ? 'high' : 'auto'} />}
+    {hp && (
+      <div class="peek" aria-hidden="true">
+        <img data-src={hpImgs[Math.min(1, hpImgs.length - 1)].src} data-srcset={hpSrcset} sizes={sizes} alt="Me working on a propellant tank on the test stand in the lab." loading="lazy" decoding="async" />
+        <span>{hp.label}</span>
+      </div>
+    )}
     {d.timelapse && (
       <div class="peek" aria-hidden="true">
         <video data-src={d.timelapse.preview} muted playsinline loop preload="none"></video>
@@ -36,6 +46,7 @@ const widths = [400, 700, 1000].filter((w) => w <= d.hero.width);
   .peek { display: none; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .peek { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+    .peek img { object-position: 50% 40%; }
     .peek span {
       position: absolute; top: 12px; right: 12px; padding: 4px 7px; background: rgba(0, 0, 0, 0.7);
       font: 600 10px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg);

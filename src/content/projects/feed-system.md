@@ -16,6 +16,9 @@ tools: [SolidWorks, NASA GFSSP, P&ID, Line sizing, Leak / proof testing]
 links:
   - label: Moose 1 Final Design Report (PDF)
     href: /docs/moose1-final-design-report.pdf
+hoverPhoto:
+  src: ../../assets/feed-system/tank-in-lab.jpg
+  label: In the lab
 gallery:
   - src: ../../assets/feed-system/stand-built.jpg
     alt: The finished Moose 1 test stand with tanks, regulators and plumbing mounted.
@@ -35,6 +38,9 @@ gallery:
   - src: ../../assets/feed-system/stand-render.jpg
     alt: Render of the full Moose 1 test stand with sponsor logos.
     caption: Full stand render.
+  - src: ../../assets/feed-system/engine-on-stand-render.jpg
+    alt: Render of the engine on the stand's thrust frame, fed by a braided line and an insulated line from the panel, with sensor cables running to the chamber.
+    caption: Engine on the thrust frame, render.
 ---
 
 ## Key numbers

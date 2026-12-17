@@ -29,9 +29,9 @@ test('photo links still point at the full image (works without JavaScript)', () 
 
 test('drawings and diagrams are shown whole, not cropped', () => {
   const doc = $(readHtml('/projects/daq-panel/'));
-  const fig = doc.querySelectorAll('.gallery figure').find((f) => /block diagram/i.test(f.text));
-  assert.ok(fig, 'block diagram figure missing');
-  assert.ok(fig.querySelector('a.frame').classList.contains('whole'), 'block diagram frame is cropped');
+  const fig = doc.querySelectorAll('.gallery figure').find((f) => /panel layout drawing/i.test(f.text));
+  assert.ok(fig, 'panel layout drawing figure missing');
+  assert.ok(fig.querySelector('a.frame').classList.contains('whole'), 'layout drawing frame is cropped');
   const photo = doc.querySelectorAll('.gallery figure').find((f) => /test site/i.test(f.text));
   assert.ok(!photo.querySelector('a.frame').classList.contains('whole'), 'photos should still fill their frame');
 });

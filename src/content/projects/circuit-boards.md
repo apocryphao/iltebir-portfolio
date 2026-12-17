@@ -7,7 +7,7 @@ order: 2
 tile: medium
 hero: ../../assets/circuit-boards/daq-pcb-3d.png
 heroAlt: 3D render of the rocket DAQ board in Altium, showing the STM32 microcontroller, power section, USB-C port and pin headers.
-role: Electrical Team Lead, then Vehicle Integration Lead · Arbalest Rocketry
+role: Electrical Team Lead, then Electrical Ground Station Equipment Lead · Arbalest Rocketry
 dates: Oct 2024 – present
 tools: [Altium Designer, STM32, Teensy, I²C / SPI, LoRa, Power design]
 timelapse:

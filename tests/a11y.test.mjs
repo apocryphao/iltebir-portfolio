@@ -21,6 +21,6 @@ test('project pages show quick facts and a way back home', () => {
 
 test('gallery images are lazy-loaded', () => {
   const imgs = $(readHtml('/projects/daq-panel/')).querySelectorAll('.gallery img');
-  assert.ok(imgs.length >= 10);
+  assert.ok(imgs.length >= 6);
   for (const i of imgs) assert.equal(i.getAttribute('loading'), 'lazy');
 });

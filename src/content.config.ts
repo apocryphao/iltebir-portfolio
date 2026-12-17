@@ -18,6 +18,7 @@ const projects = defineCollection({
       video: z.string().optional(),
       poster: image().optional(),
       timelapse: z.object({ title: z.string().default('Build timelapse'), src: z.string(), preview: z.string(), poster: image(), alt: z.string().min(20), caption: z.string() }).optional(),
+      hoverPhoto: z.object({ src: image(), label: z.string() }).optional(),
       clip: z.object({ src: z.string(), poster: image(), alt: z.string().min(20), caption: z.string() }).optional(),
       role: z.string(),
       dates: z.string(),

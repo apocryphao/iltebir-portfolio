@@ -1,4 +1,4 @@
-// Cuts the Elk static-fire phone video down to the ignition and burn, converts the
+// Encodes the full Elk static-fire phone video, converts the
 // iPhone HDR (HLG) footage to normal web colour, and writes a small clip + poster.
 // Usage: node scripts/encode_hotfire.mjs ["/path/to/Elk Static Fire 2.MOV"]
 import { execFileSync } from 'node:child_process';
@@ -9,10 +9,10 @@ import ffmpeg from 'ffmpeg-static';
 const src = process.argv[2] ?? `${homedir()}/Pictures/elk/Elk Static Fire 2.MOV`;
 if (!existsSync(src)) throw new Error(`no source video at ${src}`);
 
-const START = '6.5'; // ~2 s of the cold plume, then ignition at ~8.5 s in the original
+const START = '0'; // full clip (Iltebir asked for the whole video): cold plume, ignition at ~8.5 s, burn
 const OUT = 'public/video/hotfire.mp4';
 const POSTER = 'src/assets/daq-panel/hotfire-poster.jpg';
-const POSTER_AT = '2.6'; // seconds into the cut: flame out of the nozzle
+const POSTER_AT = '9.1'; // flame out of the nozzle
 const LIMIT = 1_500_000;
 const HLG_TO_SDR = [
   'zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203',
@@ -21,7 +21,7 @@ const HLG_TO_SDR = [
 ].join(',');
 mkdirSync('public/video', { recursive: true });
 
-for (const crf of [27, 29, 31, 33]) {
+for (const crf of [27, 29, 31, 33, 35]) {
   execFileSync(ffmpeg, ['-v', 'error', '-y', '-ss', START, '-i', src,
     '-map', '0:v:0', '-map', '0:a:m:language:und?', '-map', '-0:a:0', // keep the AAC track, drop Apple's spatial-audio track
     '-vf', `${HLG_TO_SDR},scale=1280:-2:flags=lanczos,fps=30`,
