@@ -20,7 +20,7 @@ LIMIT = 600 * 1024
 PICKS = [
     # Engine control & DAQ panel
     (D / "003_daq_2026-11-16_IMG_0403.jpg", "daq-panel/hero-night-hotfire.jpg", 1600, {}),
-    (D / "010_daq_2026-10-28_IMG_0307.jpg", "daq-panel/v2-wired.jpg", 1600, {"rotate": 180}),  # Iltebir: photo was upside down
+    (M / "user" / "daq-v2-wired.jpg", "daq-panel/v2-wired.jpg", 1600, {}),  # Iltebir's replacement, upright
     (D / "014_daq_2026-10-13_IMG_0244.jpg", "daq-panel/v2-din-rail-build.jpg", 1600, {}),
     (PIC / "DAQ_moose1/thankyou_email/IMG_3478.jpg", "daq-panel/v2-din-closeup.jpg", 1400, {}),
     (PIC / "DAQ_moose1/thankyou_email/IMG_0401.jpg", "daq-panel/field-setup.jpg", 1600, {}),

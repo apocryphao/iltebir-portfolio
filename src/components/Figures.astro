@@ -54,4 +54,10 @@ const sizes = (f: Fig) => f.wide ? '(min-width: 900px) 1100px, 100vw' : variant 
   .frame:hover :global(img) { opacity: .85; }
   figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .step { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
+  /* progression pictures lift forward on hover; only the picture moves, so nothing reflows */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .progression .frame { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+    .progression figure:hover .frame, .progression figure:focus-within .frame { transform: translateY(-6px) scale(1.04); box-shadow: 0 18px 40px rgba(0, 0, 0, .8); }
+    .progression figure:hover, .progression figure:focus-within { position: relative; z-index: 2; }
+  }
 </style>
