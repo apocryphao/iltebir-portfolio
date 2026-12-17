@@ -38,8 +38,8 @@ const { Content } = await render(project);
     <div class="prose"><Content /></div>
     <Figures items={data.gallery} variant="gallery" title="Photos & drawings" />
     {data.timelapse && (
-      <section class="figs timelapse" aria-label="Build timelapse">
-        <h2 class="eyebrow">Build timelapse</h2>
+      <section class="figs timelapse" aria-label={data.timelapse.title}>
+        <h2 class="eyebrow">{data.timelapse.title}</h2>
         <figure>
           <CadLoop src={data.timelapse.src} poster={data.timelapse.poster} alt={data.timelapse.alt} width={480} height={854} controls posterWidth={540} />
           <figcaption>{data.timelapse.caption}</figcaption>

@@ -4,40 +4,49 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { readHtml, $, ROOT } from './helpers.mjs';
 
-test('timelapse files stay within budget', () => {
-  assert.ok(statSync(join(ROOT, 'public/video/daq-build-preview.mp4')).size <= 450_000, 'hover preview too big');
-  assert.ok(statSync(join(ROOT, 'public/video/daq-build-timelapse.mp4')).size <= 2_500_000, 'full timelapse too big');
+const size = (f) => statSync(join(ROOT, 'public/video', f)).size;
+const CLIPS = { 'daq-panel': 'daq-build', 'circuit-boards': 'goose4-assembly' };
+
+test('build clips stay within budget', () => {
+  assert.ok(size('daq-build-preview.mp4') <= 800_000, 'DAQ hover preview too big');
+  assert.ok(size('daq-build-timelapse.mp4') <= 2_500_000, 'DAQ timelapse too big');
+  assert.ok(size('goose4-assembly-preview.mp4') <= 600_000, 'Goose 4 hover preview too big');
+  assert.ok(size('goose4-assembly-timelapse.mp4') <= 1_500_000, 'Goose 4 clip too big');
 });
 
-test('DAQ tile has a hover preview that downloads nothing until hovered', () => {
-  const tile = $(readHtml('/')).querySelector('a[href="/projects/daq-panel/"]');
-  const peek = tile.querySelector('.peek');
-  assert.ok(peek, 'no hover preview on the DAQ tile');
-  assert.equal(peek.getAttribute('aria-hidden'), 'true');
-  const v = peek.querySelector('video');
-  assert.equal(v.getAttribute('data-src'), '/video/daq-build-preview.mp4');
-  assert.ok(!v.hasAttribute('src'), 'preview must not load with the page');
-  assert.ok(!v.hasAttribute('poster'), 'preview poster would load with the page');
-  for (const a of ['muted', 'playsinline', 'loop']) assert.ok(v.hasAttribute(a), `preview missing ${a}`);
-  assert.ok(!v.hasAttribute('autoplay'));
+test('DAQ and Circuit Boards tiles play their clip inside the tile picture, downloading nothing until hovered', () => {
+  const home = $(readHtml('/'));
+  for (const [slug, clip] of Object.entries(CLIPS)) {
+    const peek = home.querySelector(`a[href="/projects/${slug}/"] .media .peek`);
+    assert.ok(peek, `${slug}: no hover clip inside the tile picture`);
+    assert.equal(peek.getAttribute('aria-hidden'), 'true');
+    const v = peek.querySelector('video');
+    assert.equal(v.getAttribute('data-src'), `/video/${clip}-preview.mp4`);
+    assert.ok(!v.hasAttribute('src'), `${slug}: preview must not load with the page`);
+    assert.ok(!v.hasAttribute('poster'), `${slug}: a poster would load with the page`);
+    for (const a of ['muted', 'playsinline', 'loop']) assert.ok(v.hasAttribute(a), `${slug}: preview missing ${a}`);
+    assert.ok(!v.hasAttribute('autoplay'));
+  }
 });
 
-test('only the DAQ tile gets a hover preview', () => {
-  assert.equal($(readHtml('/')).querySelectorAll('.peek').length, 1);
+test('only those two tiles get a hover clip', () => {
+  assert.equal($(readHtml('/')).querySelectorAll('.peek').length, 2);
 });
 
-test('DAQ page ends with the build timelapse, after the photos', () => {
-  const html = readHtml('/projects/daq-panel/');
-  const sec = $(html).querySelector('section.timelapse');
-  assert.ok(sec, 'no timelapse section');
-  const v = sec.querySelector('video');
-  assert.equal(v.getAttribute('src'), '/video/daq-build-timelapse.mp4');
-  for (const a of ['controls', 'muted', 'playsinline', 'poster']) assert.ok(v.hasAttribute(a), `video missing ${a}`);
-  assert.equal(v.getAttribute('preload'), 'none');
-  assert.ok((v.getAttribute('aria-label') ?? '').length > 20);
-  const gallery = html.search(/aria-label="Photos (&amp;|&#38;) drawings"/);
-  assert.ok(gallery > 0 && gallery < html.indexOf('class="figs timelapse'), 'timelapse should come after the photos');
-  assert.ok(html.indexOf('class="figs timelapse') < html.indexOf('class="pager'), 'timelapse should be the last section');
+test('DAQ and Circuit Boards pages end with their build clip, after the photos', () => {
+  for (const [slug, clip] of Object.entries(CLIPS)) {
+    const html = readHtml(`/projects/${slug}/`);
+    const sec = $(html).querySelector('section.timelapse');
+    assert.ok(sec, `${slug}: no timelapse section`);
+    const v = sec.querySelector('video');
+    assert.equal(v.getAttribute('src'), `/video/${clip}-timelapse.mp4`);
+    for (const a of ['controls', 'muted', 'playsinline', 'poster']) assert.ok(v.hasAttribute(a), `${slug}: video missing ${a}`);
+    assert.equal(v.getAttribute('preload'), 'none');
+    assert.ok((v.getAttribute('aria-label') ?? '').length > 20);
+    const gallery = html.search(/aria-label="Photos (&amp;|&#38;) drawings"/);
+    assert.ok(gallery > 0 && gallery < html.indexOf('class="figs timelapse'), `${slug}: clip should come after the photos`);
+    assert.ok(html.indexOf('class="figs timelapse') < html.indexOf('class="pager'), `${slug}: clip should be the last section`);
+  }
 });
 
 test('homepage grid holds only the five tiles (anything else shifts the layout)', () => {

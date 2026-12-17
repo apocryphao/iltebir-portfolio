@@ -48,12 +48,8 @@ PICKS = [
     (PIC / "moose1/20260901_205951.jpg", "feed-system/stand-built.jpg", 1600, {}),
     (D / "157_prop_2026-08-12_IMG_5894.jpg", "feed-system/plumbing-manifold.jpg", 1600, {}),
     (D / "156_prop_2026-08-12_IMG_5895.jpg", "feed-system/stand-plumbing.jpg", 1600, {}),
-    (D / "147_prop_2026-09-06_image.png", "feed-system/plumbing-closeup.jpg", 1200, {}),
-    (D / "150_prop_2026-08-13_IMG_5910.jpg", "feed-system/braided-lines.jpg", 1400, {}),
     (PIC / "moose1/20260717_175956.jpg", "feed-system/components.jpg", 1400, {}),
-    (D / "094_feed_2026-01-27_PID1.png", "feed-system/pid.png", 2000, {}),
-    (D / "071_feed_2026-03-04_shot3.png", "feed-system/routing-cad.jpg", 1500, {}),
-    (D / "088_feed_2026-02-11_image.png", "feed-system/pressure-drop-table.png", 900, {}),
+    (M / "user" / "moose1-pid-legend.png", "feed-system/pid.png", 2000, {}),  # chosen by Iltebir 2026-12-17
     (PIC / "moose1/Moose_Render_Front_6-19-2026.png", "feed-system/stand-render.jpg", 1600, {}),
     # Thrust vector control (Simulink screenshots)
     (M / "tvc/diagram.png", "tvc/control-loop.png", 1600, {}),

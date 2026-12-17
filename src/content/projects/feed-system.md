@@ -23,24 +23,12 @@ gallery:
   - src: ../../assets/feed-system/stand-plumbing.jpg
     alt: Front of the test stand showing regulators, gauges and plumbing runs.
     caption: Regulators and plumbing on the stand.
-  - src: ../../assets/feed-system/plumbing-closeup.jpg
-    alt: Close-up of stainless fittings and valves on the stand.
-    caption: Fittings close-up.
-  - src: ../../assets/feed-system/braided-lines.jpg
-    alt: Braided stainless flex lines laid out on a workbench.
-    caption: Braided flex lines.
   - src: ../../assets/feed-system/components.jpg
     alt: Regulators, valves, gauges and fittings laid out on a wall before assembly.
     caption: Components before assembly.
   - src: ../../assets/feed-system/pid.png
-    alt: Piping and instrumentation diagram of the ethanol and LOX feed system with tanks, regulators, valves and sensors.
+    alt: P&ID of the Moose 1 feed system. LOX and ethanol tanks pressurised from two nitrogen bottles through regulators, with vent, fill, abort and run valves, pressure transmitters and a legend.
     caption: P&ID.
-  - src: ../../assets/feed-system/routing-cad.jpg
-    alt: SolidWorks model of the plumbing routing on the stand.
-    caption: Plumbing routing in SolidWorks.
-  - src: ../../assets/feed-system/pressure-drop-table.png
-    alt: Spreadsheet table of pressure drop through each feed-line component for LOX and ethanol.
-    caption: Pressure-drop budget by component.
   - src: ../../assets/feed-system/stand-render.jpg
     alt: Render of the full Moose 1 test stand with sponsor logos.
     caption: Full stand render.

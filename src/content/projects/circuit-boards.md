@@ -10,6 +10,13 @@ heroAlt: 3D render of the rocket DAQ board in Altium, showing the STM32 microcon
 role: Electrical Team Lead, then Vehicle Integration Lead · Arbalest Rocketry
 dates: Oct 2024 – present
 tools: [Altium Designer, STM32, Teensy, I²C / SPI, LoRa, Power design]
+timelapse:
+  title: Assembly
+  src: /video/goose4-assembly-timelapse.mp4
+  preview: /video/goose4-assembly-preview.mp4
+  poster: ../../assets/circuit-boards/goose4-assembly-poster.jpg
+  alt: Video of me placing parts on a round Goose 4 board with tweezers under a digital microscope, whose screen shows each component being set onto its pads.
+  caption: Placing parts on a Goose 4 board under the microscope, Feb 2025.
 progression:
   - src: ../../assets/circuit-boards/goose4-board.jpg
     alt: Round blue flight computer board with a Teensy, IMU and barometer breakouts mounted on it.
