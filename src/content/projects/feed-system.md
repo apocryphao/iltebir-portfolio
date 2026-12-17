@@ -60,6 +60,7 @@ gallery:
 - **Pressure drop.** Modeled it in NASA GFSSP and iterated tank pressure, injector ΔP and engine conditions until they converged.
 - **Component selection and routing.** Picked the regulators (sized by Cv), valves, fittings and PT2400 pressure transducers, then routed the plumbing in SolidWorks.
 - **Assembly and testing.** Assembled the plumbing on the stand and ran leak and proof tests.
+- **Sponsorship.** Secured about $3,000 in sponsorship so far: the pressure regulators, plus discounts on fittings and sensors.
 
 ## Result
 

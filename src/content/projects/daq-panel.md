@@ -67,7 +67,7 @@ gallery:
 - **Architecture.** Defined the whole system. Pressure transducers, load cells and thermocouples feed a LabJack T7. Solenoid valves run off a PLC. Both talk over Ethernet to a laptop ground station.
 - **v1, hands-on.** Built the first panel myself on a tight budget: a Teensy, ADC dev boards, relay breakouts and a LoRa radio. I wrote the C++ ADC drivers and the LoRa packet packing and unpacking.
 - **v2, industrial.** Rebuilt it with DIN-rail parts, terminal blocks, and circuit and overcurrent protection, using hardware sponsored by LabJack and AutomationDirect.
-- **Sponsorship.** Secured an estimated $4,000 in sponsorship for the panel, including the LabJack and AutomationDirect hardware.
+- **Sponsorship.** Secured about $4,000 in sponsorship from LabJack and AutomationDirect, covering the LabJack T7, PLC hardware, connectors and wiring.
 - **Led the v2 software.** I architected it and split the work. The team wrote it, first in C++ on low-cost PLCs programmed with the Arduino IDE, then in Python.
 - **Wired, tested and ran it** at the test site.
 

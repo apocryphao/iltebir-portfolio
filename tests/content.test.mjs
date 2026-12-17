@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { allHtmlFiles, readHtml } from './helpers.mjs';
+import { allHtmlFiles, readHtml, $ } from './helpers.mjs';
 
 export const SLUGS = ['daq-panel', 'circuit-boards', 'feed-system', 'tvc', 'sar-radar'];
 
@@ -28,6 +28,14 @@ test('current role is Electrical Ground Station Equipment Lead, not Vehicle Inte
   assert.match(readHtml('/'), /Electrical Ground Station Equipment Lead/);
 });
 
-test('DAQ page mentions the ~$4,000 of sponsorship Iltebir secured', () => {
-  assert.match(readHtml('/projects/daq-panel/'), /\$4,000[^<]*sponsor|sponsor[^<]*\$4,000/i);
+const sponsorLine = (route) => $(readHtml(route)).querySelectorAll('.prose li').map((l) => l.text).find((t) => /^Sponsorship\./.test(t)) ?? '';
+
+test('DAQ sponsorship line says what the ~$4,000 covered', () => {
+  const t = sponsorLine('/projects/daq-panel/');
+  for (const w of ['$4,000', 'LabJack', 'AutomationDirect', 'PLC', 'connectors', 'wir']) assert.ok(t.includes(w), `missing "${w}" in: ${t}`);
+});
+
+test('Feed System sponsorship line: ~$3,000 for regulators and discounts on fittings and sensors', () => {
+  const t = sponsorLine('/projects/feed-system/');
+  for (const w of ['$3,000', 'regulators', 'fittings', 'sensors']) assert.ok(t.includes(w), `missing "${w}" in: ${t}`);
 });
