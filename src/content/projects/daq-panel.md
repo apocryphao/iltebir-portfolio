@@ -10,6 +10,11 @@ heroAlt: Grey control panel open in the field at night during the Elk hotfire, w
 role: Fluid & DAQ Systems Lead, then Vehicle Integration Lead · Arbalest Rocketry
 dates: Mar 2026 – present
 tools: [LabJack T7, PLC, C++, Python, Teensy, LoRa, DIN rail, 24 V protection]
+clip:
+  src: /video/hotfire.mp4
+  poster: ../../assets/daq-panel/hotfire-poster.jpg
+  alt: Night video of the Elk engine static fire. A white plume vents from the nozzle, then the engine lights with a large fireball and keeps burning on the test stand.
+  caption: Elk static fire, Nov 2026, the small liquid engine this panel controlled and instrumented. Unmute for sound.
 progression:
   - src: ../../assets/daq-panel/v1-box.jpg
     alt: First control box with a Teensy, relay modules and protoboards wired inside a grey enclosure.
