@@ -68,9 +68,9 @@ PICKS = [
     (M / "user" / "cad" / "step-3.jpg", "feed-system/cad-step-3.jpg", 1600, {"bg": (255, 255, 255)}),
     (M / "user" / "cad" / "step-4.webp", "feed-system/cad-step-4.jpg", 1600, {"bg": (255, 255, 255)}),
     (M / "user" / "cad" / "step-5.png", "feed-system/cad-step-5.jpg", 1600, {"bg": (255, 255, 255)}),
-    (M / "user" / "cad" / "render-1.webp", "feed-system/cad-render-1.jpg", 1600, {"bg": (255, 255, 255)}),
-    (M / "user" / "cad" / "render-2.webp", "feed-system/cad-render-2.jpg", 1600, {"bg": (255, 255, 255)}),
-    (M / "user" / "cad" / "render-3.webp", "feed-system/cad-render-3.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "render-1.webp", "feed-system/cad-render-1.jpg", 1600, {"gradient": True}),
+    (M / "user" / "cad" / "render-2.webp", "feed-system/cad-render-2.jpg", 1600, {"gradient": True}),
+    (M / "user" / "cad" / "render-3.webp", "feed-system/cad-render-3.jpg", 1600, {"gradient": True}),
     (M / "user" / "feed-tank-in-lab.jpg", "feed-system/tank-in-lab.jpg", 1400, {}),
 ]
 
@@ -82,6 +82,28 @@ def flatten(im, bg_color=(0, 0, 0)):
         bg.paste(im, mask=im.split()[-1])
         return bg
     return im.convert("RGB")
+
+
+def on_dark_gradient(im, light=(0.40, 0.42), peak=(92, 96, 108)):
+    """Composite a transparent render onto a soft light that falls off to pure
+    black, then fade every edge to black so it melts into the page (#000)."""
+    import numpy as np
+    im = im.convert("RGBA")
+    W, H = im.size
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    x /= W - 1
+    y /= H - 1
+    d = np.sqrt((x - light[0]) ** 2 + ((y - light[1]) / 0.8) ** 2)
+    glow = np.clip(1 - d / 0.5, 0, 1) ** 1.6  # spotlight, gone before the edges
+    bg = glow[..., None] * np.array(peak, np.float32)
+    fg = np.asarray(im, np.float32)
+    a = fg[..., 3:4] / 255
+    out = fg[..., :3] * a + bg * (1 - a)
+    # rounded-rectangle vignette: black at every edge, soft corners, wide falloff
+    r = (np.abs((x - 0.5) / 0.5) ** 4 + np.abs((y - 0.5) / 0.5) ** 4) ** 0.25
+    t = np.clip((1.0 - r) / 0.2, 0, 1)
+    out *= (t * t * (3 - 2 * t))[..., None]
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
 
 
 def encode(im, dst):
@@ -102,7 +124,9 @@ def process(src, rel, edge, opts):
         W, H = im.size
         l, t, r, b = opts["crop"]
         im = im.crop((int(l * W), int(t * H), int(r * W), int(b * H)))
-    if opts.get("invert"):
+    if opts.get("gradient"):
+        im = on_dark_gradient(im)
+    elif opts.get("invert"):
         im = ImageOps.invert(flatten(im))
     else:
         im = flatten(im, opts.get("bg", (0, 0, 0)))

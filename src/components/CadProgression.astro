@@ -46,32 +46,57 @@ const w = (f: Fig) => [400, 800, 1200].filter((x) => x <= f.src.width);
 </section>
 <style>
   .cad { margin-top: 56px; }
-  .cad h2 { margin-bottom: 16px; }
+  .cad h2 { margin-bottom: 18px; }
   figure { margin: 0; }
-  .frame { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border: 1px solid var(--line); cursor: zoom-in; }
+  .frame { display: block; position: relative; overflow: hidden; cursor: zoom-in; }
   .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
   .n { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .steps .frame { background: #fff; border: 1px solid #3a3a3a; aspect-ratio: 4 / 3; }
+  /* renders already fade to black at their edges, so no box around them */
+  .renders .frame { background: #000; aspect-ratio: 4 / 3; }
+  /* keep the whole render, black edges included, so overlaps melt together */
+  .renders .frame :global(img) { object-fit: contain; }
 
-  /* Row 1: the iterations, left to right */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .steps figcaption { font-size: 13px; }
+  /* the split between the two rows */
+  .sub { margin: 80px 0 6px; }
 
-  /* Row 2: the finished renders, a set of their own */
-  .sub { margin: 32px 0 14px; }
-  .renders { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Desktop: an overlapping collage. Cards keep a fixed height, so a hovered
+     card widens (and its neighbours give way) without moving anything below. */
+  @media (min-width: 760px) {
+    .steps, .renders { display: flex; align-items: flex-start; padding: 12px 0 4px; }
+    .steps li, .renders figure { flex: 1 1 0; min-width: 0; position: relative; }
+    .steps li + li { margin-left: -34px; }
+    .steps li:not(:last-child) figcaption { padding-right: 40px; }
+    .steps .frame { aspect-ratio: auto; height: clamp(150px, 15vw, 196px); box-shadow: 0 10px 24px rgba(0, 0, 0, .7); }
+    .steps li:nth-child(1) .frame { transform: rotate(-2deg) translateY(6px); }
+    .steps li:nth-child(2) .frame { transform: rotate(1.5deg); }
+    .steps li:nth-child(3) .frame { transform: rotate(-1deg) translateY(4px); }
+    .steps li:nth-child(4) .frame { transform: rotate(2deg); }
+    .steps li:nth-child(5) .frame { transform: rotate(-1.5deg) translateY(6px); }
 
-  /* Hover: lift the picture a little so the changes between steps are easy to see */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .frame { transition: transform .25s ease, box-shadow .25s ease; }
-    .steps li:hover .frame, .steps .frame:focus-visible { transform: translateY(-6px) scale(1.08); box-shadow: 0 14px 32px rgba(0, 0, 0, .6); z-index: 2; }
-    .renders figure:hover .frame, .renders .frame:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+    .renders figure + figure { margin-left: -80px; }
+    .renders figure:not(:last-child) figcaption { padding-right: 90px; }
+    .renders figure:not(:first-child) figcaption { padding-left: 80px; }
+    .renders figure:nth-child(2) { z-index: 1; }
+    .renders .frame { aspect-ratio: auto; height: clamp(250px, 27vw, 340px); }
   }
 
-  /* Phones: keep the steps as one row and swipe through it */
+  @media (min-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .steps li, .renders figure { transition: flex-grow .4s ease; }
+    .frame { transition: transform .35s ease, box-shadow .35s ease; }
+    .steps li:is(:hover, :focus-within) { flex-grow: 1.9; z-index: 5; }
+    .renders figure:is(:hover, :focus-within) { flex-grow: 1.5; z-index: 5; }
+    .steps li:is(:hover, :focus-within) .frame { transform: rotate(0) translateY(-10px) scale(1.05); box-shadow: 0 22px 44px rgba(0, 0, 0, .85); }
+    .renders figure:is(:hover, :focus-within) .frame { transform: translateY(-8px) scale(1.04); }
+  }
+
+  /* Phones: steps as one swipeable row, renders stacked */
   @media (max-width: 759px) {
-    .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
     .steps li { scroll-snap-align: start; }
-    .renders { grid-template-columns: 1fr; }
+    .renders { display: grid; gap: 20px; }
+    .sub { margin-top: 56px; }
   }
 </style>

@@ -35,3 +35,17 @@ test('the old CAD renders are gone from Photos & drawings', () => {
   for (const c of caps) assert.ok(!/render/i.test(c), `gallery still has "${c}"`);
   assert.ok(caps.includes('P&ID.'), 'P&ID should stay in the gallery');
 });
+
+test('final renders sit on a dark gradient that fades to the page black at every edge', async () => {
+  const sharp = (await import('sharp')).default;
+  const { join } = await import('node:path');
+  const { ROOT } = await import('./helpers.mjs');
+  for (let k = 1; k <= 3; k++) {
+    const { data, info } = await sharp(join(ROOT, `src/assets/feed-system/cad-render-${k}.jpg`)).greyscale().raw().toBuffer({ resolveWithObject: true });
+    const px = (x, y) => data[y * info.width + x];
+    const W = info.width - 1, H = info.height - 1;
+    for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H], [W >> 1, 0], [0, H >> 1], [W, H >> 1]]) {
+      assert.ok(px(x, y) <= 6, `render ${k} edge (${x},${y}) is ${px(x, y)}, not black`);
+    }
+  }
+});
