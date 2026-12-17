@@ -72,18 +72,18 @@ gallery:
 | Chamber pressure | 4 MPa, O/F 1.1 |
 | Mass flow | 5.63 kg/s total (2.67 kg/s LOX) |
 | Tank pressure | ~5.6 MPa ethanol, ~5.0 MPa LOX |
-| Lines | ¾" × 0.035" wall stainless |
-| Feed-line ΔP | ~0.35 MPa ethanol, ~0.21 MPa LOX |
+| Lines | ½" for the gas (pressurant) side, ¾" × 0.035" wall stainless for the run lines |
 
 ## What I did
 
 - **P&ID.** Drew and revised it: tanks, pressurant, regulators, solenoid and manual valves, vents, dumps and instrumentation.
 - **Pressure drop.** Modeled it in NASA GFSSP and iterated tank pressure, injector ΔP and engine conditions until they converged.
 - **Component selection and routing.** Picked the regulators (sized by Cv), valves, fittings and PT2400 pressure transducers, then routed the plumbing in SolidWorks.
+- **Valve actuation.** The main valves are driven by custom double-acting pneumatic cylinders. A solenoid valve sends gas to one side of the cylinder and the rod pushes out to open the valve; switching the solenoid sends gas to the other side and pulls it back to close it.
 - **Assembly and testing.** Assembled the plumbing on the stand and ran leak and proof tests.
 - **Sponsorship.** Secured about $3,000 in sponsorship so far: the pressure regulators, plus discounts on fittings and sensors.
 
 ## Result
 
 - The stand is built and plumbed, and it's documented in the team's Launch Canada 2026 [Final Design Report](/docs/moose1-final-design-report.pdf). I'm one of its authors, listed as Feed System/DAQ Lead ([p. 4](/docs/moose1-final-design-report.pdf#page=4)), and the feed system is section 6 ([p. 37](/docs/moose1-final-design-report.pdf#page=37)).
-- This work fed straight into the [control and DAQ panel](/projects/daq-panel/) that instruments and actuates it.
+- The stand is run from the [control and DAQ panel](/projects/daq-panel/), which reads its sensors and fires the solenoids that actuate its valves.
