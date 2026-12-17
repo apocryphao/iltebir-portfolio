@@ -44,7 +44,7 @@ PICKS = [
     (PIC / "PCB/Screenshot_2025-06-25_134409.png", "circuit-boards/saber-lite-3d.png", 1200, {}),
     (PIC / "PCB/Screenshot 2026-01-16 at 18-41-22 • Discord @tompham2112.png", "circuit-boards/tvc-fc-3d.png", 1200, {}),
     (PIC / "PCB/Screenshot 2026-01-16 at 18-41-06 • Discord @tompham2112.png", "circuit-boards/tvc-fc-layout.png", 1200, {}),
-    (D / "118_rocketdaq_2026-11-27_image.png", "circuit-boards/daq-pcb-3d.png", 1200, {}),
+    (M / "user" / "daq-pcb-3d-2026-12-17-cropped.png", "circuit-boards/daq-pcb-3d.png", 1200, {}),  # render sent by Iltebir, 2026-12-17; Altium axis marker painted out
     (D / "120_rocketdaq_2026-11-26_image.png", "circuit-boards/daq-pcb-mcu.png", 1200, {}),
     (D / "114_rocketdaq_2026-11-30_image.png", "circuit-boards/daq-pcb-outline.png", 1200, {}),
     # Moose 1 feed system

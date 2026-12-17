@@ -6,7 +6,7 @@ statusKind: wip
 order: 2
 tile: medium
 hero: ../../assets/circuit-boards/daq-pcb-3d.png
-heroAlt: 3D render of the rocket DAQ board in Altium, showing the microcontroller, power section and three circular M8 sensor connectors.
+heroAlt: 3D render of the rocket DAQ board in Altium, showing the STM32 microcontroller, power section, USB-C port and pin headers.
 role: Electrical Team Lead, then Vehicle Integration Lead · Arbalest Rocketry
 dates: Oct 2024 – present
 tools: [Altium Designer, STM32, Teensy, I²C / SPI, LoRa, Power design]
@@ -21,7 +21,7 @@ progression:
     alt: 3D render of a rectangular flight computer with an SMA antenna connector and servo headers.
     caption: TVC flight computer · Jan 2026 · next revision.
   - src: ../../assets/circuit-boards/daq-pcb-3d.png
-    alt: 3D render of the rocket DAQ board with an STM32H7 and M8 sensor connectors.
+    alt: 3D render of the rocket DAQ board with its STM32H7 microcontroller, power section and USB-C port.
     caption: Rocket DAQ board · Nov 2026 – now · in layout.
 gallery:
   - src: ../../assets/circuit-boards/goose4-avionics-bay.jpg
