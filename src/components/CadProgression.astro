@@ -6,11 +6,12 @@
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Fig { src: ImageMetadata; alt: string; caption: string }
-interface Props { title: string; steps: Fig[]; renders: Fig[]; rendersTitle: string }
-const { title, steps, renders, rendersTitle } = Astro.props;
+interface Props { title: string; steps: Fig[]; renders: Fig[]; rendersTitle: string; after?: Fig }
+const { title, steps, renders, rendersTitle, after } = Astro.props;
 const full = (f: Fig) => getImage({ src: f.src, width: Math.min(f.src.width, 1800), format: 'webp' });
 const stepsFull = await Promise.all(steps.map(full));
 const rendersFull = await Promise.all(renders.map(full));
+const afterFull = after && (await full(after));
 ---
 <section class="cad" aria-label={title}>
   <h2 class="eyebrow">{title}</h2>
@@ -27,6 +28,14 @@ const rendersFull = await Promise.all(renders.map(full));
         </li>
       ))}
     </ol>
+    {after && afterFull && (
+      <figure class="after">
+        <a href={afterFull.src} class="frame">
+          <Image src={after.src} alt={after.alt} widths={[600, 1000, 1600].filter((w) => w <= after.src.width)} sizes="(min-width: 1240px) 1190px, 100vw" format="webp" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>{after.caption}</figcaption>
+      </figure>
+    )}
     {renders.length > 0 && (
       <>
         <h3 class="eyebrow sub">{rendersTitle}</h3>
@@ -60,6 +69,12 @@ const rendersFull = await Promise.all(renders.map(full));
 
   /* the split between the two rows */
   .sub { margin: 88px 0 14px; }
+
+  /* Optional photo in its own full-width row under the cards */
+  .after { margin-top: 28px; }
+  .after .frame { border: 1px solid #2e2e2e; aspect-ratio: 5 / 2; }
+  .after .frame :global(img) { object-fit: cover; object-position: 50% 72%; }
+  @media (max-width: 759px) { .after .frame { aspect-ratio: 2 / 1; } }
 
   /* Row 2: final renders. They fade to black at the edges, so no boxes. */
   .renders .frame { background: #000; }

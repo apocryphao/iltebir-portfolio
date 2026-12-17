@@ -69,6 +69,7 @@ PICKS = [
     (M / "user" / "goose4-layout.png", "circuit-boards/goose4-layout.png", 1600, {}),  # only a 294px screenshot
     (M / "user" / "goose4-boards.jpg", "circuit-boards/goose4-boards.jpg", 1600, {"crop": (0, 0, 0.93, 1)}),  # breadboard edge cropped off
     (M / "user" / "goose4-bay-recovery.jpg", "circuit-boards/goose4-bay-recovery.jpg", 1600, {}),
+    (M / "user" / "goose4-booth.jpg", "circuit-boards/goose4-booth.jpg", 1600, {"crop": (0.10, 0.38, 0.79, 0.84)}),  # wide banner: rocket and table, less crowd
     # Feed System CAD progression (Iltebir, in design order) and the three final renders
     (M / "user" / "cad" / "step-1.png", "feed-system/cad-step-1.jpg", 1600, {"bg": (255, 255, 255)}),
     (M / "user" / "cad" / "step-2.png", "feed-system/cad-step-2.jpg", 1600, {"bg": (255, 255, 255)}),

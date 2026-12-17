@@ -29,7 +29,7 @@ const projects = defineCollection({
       data: z.array(figure(image)).default([]),
       gallery: z.array(figure(image)).default([]),
       walkthrough: z.object({ title: z.string().default('How it works'), intro: z.string().optional(), steps: z.array(z.object({ title: z.string(), text: z.string().min(60), images: z.array(figure(image)).default([]) })).min(2), more: z.object({ label: z.string(), href: z.string().regex(/^https:\/\//) }).optional() }).optional(),
-      cad: z.object({ title: z.string().default('CAD progression'), steps: z.array(figure(image)).min(2), rendersTitle: z.string().default('Final renders'), renders: z.array(figure(image)).default([]) }).optional(),
+      cad: z.object({ title: z.string().default('CAD progression'), steps: z.array(figure(image)).min(2), rendersTitle: z.string().default('Final renders'), renders: z.array(figure(image)).default([]), after: figure(image).optional() }).optional(),
     }),
 });
 

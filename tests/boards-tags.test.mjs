@@ -57,3 +57,13 @@ test('Progression 02 and 03 captions no longer say "not finished"', () => {
   assert.match(caps[2], /TVC flight computer/);
   for (const c of caps.slice(1, 3)) assert.doesNotMatch(c, /not finished/i);
 });
+
+test('Goose 4 booth photo sits in its own full-width row under the cards, in the same lightbox group', () => {
+  const sec = boards().querySelector('section.cad');
+  const after = sec.querySelector('.grid > figure.after');
+  assert.ok(after, 'booth row missing');
+  assert.match(after.querySelector('a.frame').getAttribute('href'), /goose4-booth/);
+  assert.match(after.querySelector('figcaption').text, /booth/);
+  const kids = sec.querySelector('.grid').childNodes.filter((n) => n.tagName);
+  assert.ok(kids.indexOf(after) > kids.findIndex((n) => n.classList?.contains('steps')), 'booth row should come after the cards');
+});

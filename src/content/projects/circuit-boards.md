@@ -51,6 +51,10 @@ cad:
     - src: ../../assets/circuit-boards/goose4-bay-recovery.jpg
       alt: The Goose 4 avionics bay lying among orange recovery webbing and parachutes, with the stacked round boards, wiring and antennas visible between the black printed sections.
       caption: The bay with the rocket's recovery harness and parachutes.
+  after:
+    src: ../../assets/circuit-boards/goose4-booth.jpg
+    alt: The red and white two-stage rocket on display at York University's booth in an arena, with the avionics bay and recovery gear laid out on the table in front of it.
+    caption: The rocket on display at York's booth, with the bay laid out in front.
 gallery:
   - src: ../../assets/circuit-boards/goose4-stack-cad.png
     alt: SolidWorks model of two round Goose 4 boards stacked on standoffs, with a voltage regulator, JST connectors, header pins, terminal blocks and an SMA connector.
