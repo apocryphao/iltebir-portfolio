@@ -28,6 +28,7 @@ const projects = defineCollection({
       progression: z.array(figure(image)).default([]),
       data: z.array(figure(image)).default([]),
       gallery: z.array(figure(image)).default([]),
+      cad: z.object({ title: z.string().default('CAD progression'), steps: z.array(figure(image)).min(2), rendersTitle: z.string().default('Final renders'), renders: z.array(figure(image)).default([]) }).optional(),
     }),
 });
 

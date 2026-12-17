@@ -21,10 +21,6 @@ test('DAQ photos include the shot of me at the panel on the test site', () => {
   assert.ok(hrefs.some((h) => /at-test-site/.test(h)));
 });
 
-test('Feed photos include the engine-on-stand render', () => {
-  const hrefs = $(readHtml('/projects/feed-system/')).querySelectorAll('.gallery a.frame').map((a) => a.getAttribute('href'));
-  assert.ok(hrefs.some((h) => /engine-on-stand-render/.test(h)));
-});
 
 test('DAQ photos drop the ones Iltebir asked to remove (the ground-station plots were not the team\'s)', () => {
   const html = readHtml('/projects/daq-panel/');

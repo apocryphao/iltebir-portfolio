@@ -44,7 +44,6 @@ PICKS = [
     (D / "156_prop_2026-08-12_IMG_5895.jpg", "feed-system/stand-plumbing.jpg", 1600, {}),
     (PIC / "moose1/20260717_175956.jpg", "feed-system/components.jpg", 1400, {}),
     (M / "user" / "moose1-pid-legend.png", "feed-system/pid.png", 2000, {}),  # chosen by Iltebir 2026-12-17
-    (PIC / "moose1/Moose_Render_Front_6-19-2026.png", "feed-system/stand-render.jpg", 1600, {}),
     # Thrust vector control (Simulink screenshots)
     (M / "tvc/diagram.png", "tvc/control-loop.png", 1600, {}),
     (M / "tvc/simulink.png", "tvc/simulink-model.png", 1600, {}),
@@ -57,7 +56,15 @@ PICKS = [
     (M / "sar/fig2.png", "sar-radar/pulse-echo.png", 1400, {}),
     # sent by Iltebir 2026-12-17
     (M / "user" / "daq-box-at-test-site.jpg", "daq-panel/at-test-site.jpg", 1600, {}),
-    (M / "user" / "engine-on-stand-render.webp", "feed-system/engine-on-stand-render.jpg", 1600, {"bg": (255, 255, 255)}),
+    # Feed System CAD progression (Iltebir, in design order) and the three final renders
+    (M / "user" / "cad" / "step-1.png", "feed-system/cad-step-1.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "step-2.png", "feed-system/cad-step-2.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "step-3.jpg", "feed-system/cad-step-3.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "step-4.webp", "feed-system/cad-step-4.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "step-5.png", "feed-system/cad-step-5.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "render-1.webp", "feed-system/cad-render-1.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "render-2.webp", "feed-system/cad-render-2.jpg", 1600, {"bg": (255, 255, 255)}),
+    (M / "user" / "cad" / "render-3.webp", "feed-system/cad-render-3.jpg", 1600, {"bg": (255, 255, 255)}),
     (M / "user" / "feed-tank-in-lab.jpg", "feed-system/tank-in-lab.jpg", 1400, {}),
 ]
 

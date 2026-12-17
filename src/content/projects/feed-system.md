@@ -19,6 +19,33 @@ links:
 hoverPhoto:
   src: ../../assets/feed-system/tank-in-lab.jpg
   label: In the lab
+cad:
+  steps:
+    - src: ../../assets/feed-system/cad-step-1.jpg
+      alt: "First CAD layout of the stand: five grey tanks behind a flat plate, simple tube runs to the valves, and the engine mounted on the front."
+      caption: "Early layout: the tanks behind a flat plate, with the engine on the front face."
+    - src: ../../assets/feed-system/cad-step-2.jpg
+      alt: CAD of the stand on an aluminium extrusion frame, with tanks and lines colour-coded by fluid, solenoid valves on the back panel and the engine on a rail.
+      caption: Aluminium extrusion frame, solenoid valves and colour-coded lines.
+    - src: ../../assets/feed-system/cad-step-3.jpg
+      alt: "Close-up CAD of the plumbing under two tanks: ball valves, a load cell and flexible hoses looping between fittings on the extrusion frame."
+      caption: Valve and hose routing under the tanks.
+    - src: ../../assets/feed-system/cad-step-4.jpg
+      alt: Rendered CAD of a two-tank stand with the Arbalest Rocketry and sponsor panel, the engine on a front mount, sandbags and a ladder.
+      caption: Two-tank stand with the branded front panel.
+    - src: ../../assets/feed-system/cad-step-5.jpg
+      alt: CAD of the stand frame from behind, with regulators at the top, two chained nitrogen bottles, sandbags and a LOX dewar beside it.
+      caption: Nitrogen bottles and the LOX dewar added.
+  renders:
+    - src: ../../assets/feed-system/cad-render-1.jpg
+      alt: "Render of the full Moose 1 stand from the side: two propellant tanks with regulators and gauges, two chained nitrogen bottles, the DAQ box and the engine on its red thrust frame."
+      caption: "The full stand: tanks, regulators, nitrogen bottles and the DAQ box."
+    - src: ../../assets/feed-system/cad-render-2.jpg
+      alt: "Front render of the Moose 1 stand: the Moose Engine panel with Arbalest Rocketry and sponsor logos, two tanks on top and the engine on its red thrust frame."
+      caption: Front, with the Moose Engine panel and sponsors.
+    - src: ../../assets/feed-system/cad-render-3.jpg
+      alt: Render of the engine on the stand's thrust frame, fed by a braided line and an insulated line from the panel, with sensor cables running to the chamber.
+      caption: Engine on the thrust frame, fed by a braided line and an insulated line, with sensor cables to the chamber.
 gallery:
   - src: ../../assets/feed-system/stand-built.jpg
     alt: The finished Moose 1 test stand with tanks, regulators and plumbing mounted.
@@ -35,12 +62,6 @@ gallery:
   - src: ../../assets/feed-system/pid.png
     alt: P&ID of the Moose 1 feed system. LOX and ethanol tanks pressurised from two nitrogen bottles through regulators, with vent, fill, abort and run valves, pressure transmitters and a legend.
     caption: P&ID.
-  - src: ../../assets/feed-system/stand-render.jpg
-    alt: Render of the full Moose 1 test stand with sponsor logos.
-    caption: Full stand render.
-  - src: ../../assets/feed-system/engine-on-stand-render.jpg
-    alt: Render of the engine on the stand's thrust frame, fed by a braided line and an insulated line from the panel, with sensor cables running to the chamber.
-    caption: Engine on the thrust frame, render.
 ---
 
 ## Key numbers

@@ -1,0 +1,77 @@
+---
+// CAD progression: the design iterations as one numbered row, then the final
+// renders as their own row underneath. Both rows sit in one `.grid`, so the
+// lightbox steps through all of them in order.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Fig { src: ImageMetadata; alt: string; caption: string }
+interface Props { title: string; steps: Fig[]; renders: Fig[]; rendersTitle: string }
+const { title, steps, renders, rendersTitle } = Astro.props;
+const full = (f: Fig) => getImage({ src: f.src, width: Math.min(f.src.width, 1800), format: 'webp' });
+const stepsFull = await Promise.all(steps.map(full));
+const rendersFull = await Promise.all(renders.map(full));
+const w = (f: Fig) => [400, 800, 1200].filter((x) => x <= f.src.width);
+---
+<section class="cad" aria-label={title}>
+  <h2 class="eyebrow">{title}</h2>
+  <div class="grid">
+    <ol class="steps">
+      {steps.map((f, i) => (
+        <li>
+          <figure>
+            <a href={stepsFull[i].src} class="frame">
+              <Image src={f.src} alt={f.alt} widths={w(f)} sizes="(min-width: 900px) 220px, 62vw" format="webp" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><span class="n">{String(i + 1).padStart(2, '0')}</span>{f.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+    {renders.length > 0 && (
+      <>
+        <h3 class="eyebrow sub">{rendersTitle}</h3>
+        <div class="renders">
+          {renders.map((f, i) => (
+            <figure>
+              <a href={rendersFull[i].src} class="frame">
+                <Image src={f.src} alt={f.alt} widths={w(f)} sizes="(min-width: 900px) 380px, 100vw" format="webp" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>{f.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</section>
+<style>
+  .cad { margin-top: 56px; }
+  .cad h2 { margin-bottom: 16px; }
+  figure { margin: 0; }
+  .frame { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border: 1px solid var(--line); cursor: zoom-in; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .n { font: 600 12px var(--mono); color: var(--fg); margin-right: 8px; }
+
+  /* Row 1: the iterations, left to right */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .steps figcaption { font-size: 13px; }
+
+  /* Row 2: the finished renders, a set of their own */
+  .sub { margin: 32px 0 14px; }
+  .renders { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Hover: lift the picture a little so the changes between steps are easy to see */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .frame { transition: transform .25s ease, box-shadow .25s ease; }
+    .steps li:hover .frame, .steps .frame:focus-visible { transform: translateY(-6px) scale(1.08); box-shadow: 0 14px 32px rgba(0, 0, 0, .6); z-index: 2; }
+    .renders figure:hover .frame, .renders .frame:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+  }
+
+  /* Phones: keep the steps as one row and swipe through it */
+  @media (max-width: 759px) {
+    .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .steps li { scroll-snap-align: start; }
+    .renders { grid-template-columns: 1fr; }
+  }
+</style>
