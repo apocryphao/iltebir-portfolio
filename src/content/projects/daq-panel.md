@@ -57,6 +57,9 @@ gallery:
   - src: ../../assets/daq-panel/v1-bench.jpg
     alt: Bench covered with relay modules, protoboards and red and black wiring for the first panel.
     caption: v1 on the bench.
+  - src: ../../assets/daq-panel/v1-top.jpg
+    alt: The v1 panel from above, with a bank of eight white solenoid valves, a red relay board, blue ADC breakouts on green protoboards, terminal blocks and red power wiring.
+    caption: v1 wired up, from above. Solenoid valves, relay board and ADC boards.
   - src: ../../assets/daq-panel/v1-launch-canada.jpg
     alt: The open v1 control box, wired with relays and terminal blocks, held next to the Moose 1 test stand at Launch Canada.
     caption: The v1 box at Launch Canada 2026.

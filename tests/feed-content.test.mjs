@@ -56,3 +56,10 @@ test('explains the custom double-acting pneumatic cylinders that open and close 
   const li = feed().querySelectorAll('.prose li').map((l) => l.text).find((t) => /^Valve actuation/.test(t)) ?? '';
   for (const w of ['pneumatic cylinder', 'solenoid', 'double-acting', 'open', 'close']) assert.ok(li.includes(w), `missing "${w}" in: ${li}`);
 });
+
+test('DAQ photos include the top-down v1 shot, right after "v1 on the bench"', () => {
+  const figs = $(readHtml('/projects/daq-panel/')).querySelectorAll('section.gallery figure');
+  const i = figs.findIndex((f) => /v1-top/.test(f.querySelector('a.frame').getAttribute('href')));
+  assert.ok(i > 0, 'v1 top-down photo missing');
+  assert.match(figs[i - 1].querySelector('figcaption').text, /v1 on the bench/);
+});
